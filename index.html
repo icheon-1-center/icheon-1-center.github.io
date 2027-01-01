@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="naverbot" content="noindex, nofollow">
+<meta name="theme-color" content="#0f2744">
+<meta name="description" content="사조푸디스트 이천1물류센터 현장 안내 포털 — 공지사항, 간선 미입고, 적재·구역 안내, 안전·흡연구역, 비상·현장 연락망">
+<title>이천1물류센터 공지·현장 안내 포털</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2744'/%3E%3Crect x='12' y='18' width='40' height='28' rx='4' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M12 30h40' stroke='%2315a04a' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   이천1물류센터 공지·현장 안내 포털 — 단일 파일 · 외부 의존 없음
+   ============================================================ */
+:root{
+  --navy:#0f2744;
+  --navy-2:#173a63;
+  --navy-3:#0b1e36;
+  --ink:#152231;
+  --muted:#5a6b7e;
+  --line:#e2e8f0;
+  --bg:#f2f5f8;
+  --card:#ffffff;
+  --green:#15a04a;
+  --green-bg:#e8f6ed;
+  --orange:#ea6a12;
+  --orange-bg:#fff1e4;
+  --red:#d92d20;
+  --red-bg:#fdecea;
+  --blue:#1f5fa8;
+  --blue-bg:#e8f0fa;
+  --ci-orange:#DF4316;
+  --ci-green:#5CB232;
+  --ci-charcoal:#1F2429;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(15,39,68,.06), 0 6px 18px rgba(15,39,68,.06);
+  --header-h:104px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.58;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  -webkit-tap-highlight-color:transparent;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--blue)}
+img{display:block;max-width:100%}
+
+/* ---------- 1페이지 대표 배너 (Foodist 이천물류센터 외관) ---------- */
+.top-wrap{background:var(--navy-3)}
+.hero-banner{
+  position:relative;overflow:hidden;
+  max-width:1180px;margin:0 auto;
+  height:clamp(280px,43.75vw,525px);
+  background:#20456e;
+}
+.hero-photo{
+  position:absolute;inset:0;width:100%;height:100%;max-width:none;
+  object-fit:cover;object-position:left center;
+}
+.hero-scrim{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,
+    rgba(7,18,33,0) 30%,
+    rgba(7,18,33,.22) 50%,
+    rgba(7,18,33,.62) 74%,
+    rgba(7,18,33,.9) 100%);
+}
+/* 우측 상단 CI 배지 — 건물 간판(좌측)과 겹치지 않는 하늘 여백에 배치 */
+.ci-badge{
+  position:absolute;top:12px;right:12px;z-index:2;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 13px 7px 13px;border-radius:999px;line-height:1;
+  background:rgba(255,255,255,.88);
+  -webkit-backdrop-filter:blur(9px) saturate(1.25);
+  backdrop-filter:blur(9px) saturate(1.25);
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 6px 18px rgba(15,39,68,.22), 0 1px 0 rgba(255,255,255,.75) inset;
+  white-space:nowrap;
+}
+.ci-sajo{position:relative;color:var(--ci-orange);font-weight:900;font-size:15px;letter-spacing:-.02em;padding-top:5px}
+.ci-leaf{position:absolute;top:-4px;right:-9px;width:12px;height:12px;transform:rotate(-18deg)}
+.ci-divider{width:1px;height:14px;background:rgba(31,36,41,.24)}
+.ci-center{color:var(--ci-charcoal);font-weight:800;font-size:15px;letter-spacing:-.02em}
+.hero-text{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 18px 16px;color:#fff}
+.hero-text .eyebrow{margin:0 0 3px;font-size:12.5px;font-weight:700;color:#ffe0b8;letter-spacing:.01em}
+.hero-text h1{margin:0;font-weight:800;letter-spacing:-.03em;line-height:1.2;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.hero-text h1 .l1{display:block;font-size:clamp(15px,3.1vw,21px);font-weight:700;color:#e3edf8;letter-spacing:-.01em;margin-bottom:2px}
+.hero-text h1 .l2{display:block;font-size:clamp(23px,5vw,38px);font-weight:800}
+.hero-text .hero-sub{
+  margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px;
+}
+.hero-text .hero-sub .chip{
+  background:rgba(255,255,255,.16);color:#eaf2fa;border:1px solid rgba(255,255,255,.24);
+  backdrop-filter:blur(2px);
+}
+@media (max-width:430px){
+  .ci-badge{top:9px;right:9px;padding:8px 10px 6px;gap:6px}
+  .ci-sajo,.ci-center{font-size:12.5px}
+  .ci-sajo{padding-top:4px}
+  .ci-leaf{width:10px;height:10px;top:-4px;right:-8px}
+  .hero-text{padding:0 14px 13px}
+}
+
+/* ---------- 스티키 헤더 (검색 + 빠른 이동) ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:linear-gradient(180deg,var(--navy) 0%,var(--navy-3) 100%);
+  color:#fff;
+  box-shadow:0 4px 16px rgba(9,24,44,.22);
+}
+.header-inner{max-width:1180px;margin:0 auto;padding:8px 14px 0}
+
+/* 검색 */
+.search-box{position:relative;margin:0 0 8px}
+.search-box svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#6b7d91;pointer-events:none}
+#searchInput{
+  width:100%;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.18);
+  background:#fff;color:var(--ink);padding:0 42px 0 38px;font-size:15px;outline:none;
+  -webkit-appearance:none;appearance:none;
+}
+#searchInput::placeholder{color:#8a99aa}
+#searchInput:focus{box-shadow:0 0 0 3px rgba(21,160,74,.5)}
+#clearSearch{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  width:32px;height:32px;border:0;border-radius:50%;background:#eef2f6;color:#41546a;
+  font-size:14px;line-height:1;display:none;align-items:center;justify-content:center;
+}
+#clearSearch.show{display:inline-flex}
+
+/* 빠른 이동 탭 */
+.quick-nav{
+  display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.quick-nav::-webkit-scrollbar{display:none}
+.quick-nav button,.quick-nav a{
+  flex:none;border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.07);color:#dbe6f2;
+  height:34px;padding:0 12px;border-radius:999px;font-size:13.5px;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none;
+}
+.quick-nav .nav-sep{flex:none;width:1px;background:rgba(255,255,255,.18);margin:4px 2px}
+.quick-nav a.sub{background:rgba(21,160,74,.24);border-color:rgba(120,220,160,.45);color:#eafff1}
+.quick-nav button .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.quick-nav button[aria-current="true"]{background:#fff;color:var(--navy);border-color:#fff}
+.quick-nav button[aria-current="true"] .dot{background:var(--orange)}
+
+/* ---------- 하위 페이지 바로가기 카드 ---------- */
+.sub-links{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:760px){.sub-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+.sub-link-card{
+  display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--navy);
+  background:var(--card);border:1px solid var(--line);border-left:6px solid var(--green);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:15px 16px;min-width:0;
+}
+.sub-link-card.alt{border-left-color:var(--orange)}
+.sub-link-card:hover{border-color:#b9c9db}
+.sub-link-card .ico{flex:none;width:44px;height:44px;border-radius:13px;background:var(--green-bg);color:var(--green);display:flex;align-items:center;justify-content:center}
+.sub-link-card.alt .ico{background:var(--orange-bg);color:var(--orange)}
+.sub-link-card .tx{min-width:0;flex:1}
+.sub-link-card strong{display:block;font-size:16.5px;letter-spacing:-.01em;line-height:1.35}
+.sub-link-card span.d{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+.sub-link-card .arrow{flex:none;font-size:20px;font-weight:800;color:var(--navy-2)}
+
+/* ---------- 레이아웃 ---------- */
+main{max-width:1180px;margin:0 auto;padding:16px 14px 40px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#eef2f6;color:#3d5065;border:1px solid transparent}
+.chip.green{background:var(--green-bg);color:#0f7a37}
+.chip.orange{background:var(--orange-bg);color:#a84a0a}
+.chip.blue{background:var(--blue-bg);color:#194c86}
+.chip.red{background:var(--red-bg);color:#a5221a}
+
+.section-block{margin-top:26px;scroll-margin-top:calc(var(--header-h) + 8px)}
+.section-block:first-of-type{margin-top:6px}
+.section-block.is-filtered-out{display:none}
+.section-head{display:flex;align-items:center;gap:10px;margin:0 2px 10px}
+.section-num{
+  flex:none;width:30px;height:30px;border-radius:9px;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;
+}
+.section-head h2{font-size:19px;margin:0;letter-spacing:-.02em}
+.section-head .sub{font-size:13px;color:var(--muted);margin-left:2px}
+.section-lead{margin:0 2px 12px;font-size:13.5px;color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:860px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .span-2{grid-column:1 / -1}
+}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:16px;min-width:0;
+}
+.card.is-hidden{display:none}
+.card h3{margin:0 0 6px;font-size:16.5px;letter-spacing:-.01em;line-height:1.4}
+.card p{margin:0 0 8px;font-size:14.5px}
+.card p:last-child{margin-bottom:0}
+.card-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.card-head h3{margin:0}
+
+/* ---------- 공지사항 ---------- */
+.notice-list{display:flex;flex-direction:column;gap:10px}
+details.notice{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;
+}
+details.notice.is-hidden{display:none}
+details.notice summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;
+  padding:14px 16px;min-height:54px;
+}
+details.notice summary::-webkit-details-marker{display:none}
+.notice-title{font-weight:700;font-size:15.5px;flex:1;min-width:0;line-height:1.4}
+.notice-date{font-size:12.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.notice-caret{flex:none;width:22px;height:22px;color:#7c8da0;transition:transform .2s}
+details.notice[open] .notice-caret{transform:rotate(180deg)}
+.notice-body{padding:0 16px 16px;border-top:1px dashed var(--line);font-size:14.5px}
+.notice-body > :first-child{margin-top:12px}
+.notice-body ul{margin:8px 0 10px;padding-left:18px}
+.notice-body li{margin:4px 0}
+.notice-body .callout{background:#f7f9fb;border-left:4px solid var(--navy-2);border-radius:8px;padding:9px 12px;margin:10px 0;font-size:14px}
+.notice-body .callout.warn{border-left-color:var(--orange);background:var(--orange-bg)}
+.badge{display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px;white-space:nowrap;line-height:1.2}
+.badge.orange{background:var(--orange);color:#fff}
+.badge.green{background:var(--green);color:#fff}
+.badge.navy{background:var(--navy);color:#fff}
+.inline-link{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:13.5px;color:var(--navy-2);text-decoration:none;border-bottom:1.5px solid rgba(23,58,99,.3);margin-top:4px}
+.admin-memo{
+  margin-top:12px;display:flex;gap:8px;align-items:flex-start;
+  font-size:13px;color:#5b4a1d;background:#fff8e1;border:1px dashed #e2c56b;border-radius:12px;padding:10px 12px;
+}
+.admin-memo strong{white-space:nowrap}
+
+/* ---------- 도크 카드 ---------- */
+.dock-card{border-top:5px solid var(--blue)}
+.dock-card.cold{border-top-color:#0f8fb8}
+.dock-card.frozen{border-top-color:#3b5bb5}
+.dock-no{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 2px}
+.dock-no small{font-size:14px;font-weight:700;color:var(--muted);margin-left:2px}
+.dock-where{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;margin-top:8px}
+.dock-where .pin{flex:none;width:14px;height:14px;border-radius:50%;background:#e5261f;border:2px solid #fff;box-shadow:0 0 0 1px #e5261f;margin-top:4px}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+
+/* ---------- 사진 3종 ---------- */
+.photo-steps{list-style:none;margin:10px 0 12px;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:560px){.photo-steps{grid-template-columns:repeat(3,1fr)}}
+.photo-steps li{background:#f7f9fb;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.photo-steps .num{display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#fff;background:var(--navy);border-radius:6px;padding:2px 7px;margin-bottom:4px}
+.photo-steps strong{display:block;font-size:15px}
+.photo-steps span.desc{font-size:12.5px;color:var(--muted)}
+.memo-callout{background:var(--green-bg);border:1px solid #bfe3cd;border-radius:12px;padding:10px 12px;font-size:14px;margin:10px 0}
+.memo-callout strong{color:#0d6c30}
+.memo-example{margin-top:6px;background:#fff;border:1px dashed #9fd0b1;border-radius:8px;padding:7px 10px;font-size:13.5px;color:#24523a}
+.warn-callout{background:var(--red-bg);border-left:4px solid var(--red);border-radius:8px;padding:9px 12px;font-size:14px;color:#8f1d16;font-weight:600;margin-top:10px}
+
+/* ---------- 카카오 채널 ---------- */
+.kakao-card{border:1px solid #f2d98a;background:linear-gradient(180deg,#fffdf3 0%,#ffffff 60%)}
+.kakao-top{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.kakao-info{flex:1;min-width:200px}
+.kakao-id{display:inline-flex;align-items:center;gap:6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;font-weight:700;background:#fff;border:1px solid #e6d9a6;border-radius:8px;padding:4px 9px;margin:4px 0 8px}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:42px;padding:0 14px;border-radius:11px;border:1px solid transparent;
+  font-size:14px;font-weight:700;text-decoration:none;line-height:1.2;
+}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-kakao{background:#fee500;color:#3c1e1e;border-color:#e6cf00}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-outline{background:#fff;color:var(--navy-2);border-color:#c6d2e0}
+.btn:active{transform:translateY(1px)}
+.btn-sm{min-height:36px;padding:0 11px;font-size:13px;border-radius:9px}
+.kakao-qr-wrap{flex:none;width:150px;max-width:42vw;margin:0 auto;text-align:center}
+.kakao-qr-btn{display:block;width:100%;padding:6px;border-radius:12px;border:1px solid var(--line);background:#fff}
+.kakao-qr-wrap .qr-cap{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.35}
+
+/* ---------- 이미지 카드 ---------- */
+.img-card{padding:0;overflow:hidden;display:flex;flex-direction:column;margin:0}
+.img-btn{
+  position:relative;display:block;width:100%;padding:0;border:0;background:#e9eef3;
+  overflow:hidden;line-height:0;
+}
+.img-btn img{width:100%;height:auto;aspect-ratio:var(--ar,16 / 9);object-fit:cover;object-position:center top}
+.img-btn .zoom-hint{
+  position:absolute;right:10px;bottom:10px;
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(15,39,68,.82);color:#fff;font-size:12px;font-weight:700;line-height:1;
+  padding:7px 10px;border-radius:999px;
+}
+.img-btn .zoom-hint svg{width:14px;height:14px}
+.img-btn:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
+.img-card figcaption{padding:13px 14px 15px;font-size:14px;color:#2b3c4e;flex:1}
+.img-card figcaption h3{font-size:16px;margin:0 0 6px}
+.img-card figcaption ul{margin:6px 0 0;padding-left:17px;font-size:13.5px;color:var(--muted)}
+.img-card figcaption li{margin:2px 0}
+
+/* 업무플로우 6단계 한눈에 */
+.flow-steps{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+@media (min-width:520px){.flow-steps{grid-template-columns:repeat(3,1fr)}}
+.flow-steps div{background:#f7f9fb;border:1px solid var(--line);border-radius:9px;padding:6px 8px;font-size:12.5px;line-height:1.35}
+.flow-steps b{display:block;font-size:11px;color:var(--navy-2);letter-spacing:.02em}
+
+/* 체크리스트 */
+.checklist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}
+.checklist li{display:flex;gap:7px;font-size:13.5px;color:#31465b}
+.checklist li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--orange);margin-top:7px}
+
+/* ---------- 비상·현장 연락망 (표) ---------- */
+.contact-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px 0}
+.contact-toolbar .hint{font-size:12.5px;color:var(--muted);flex:1;min-width:180px}
+.table-wrap{
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.contact-table{width:100%;min-width:640px;border-collapse:collapse;font-size:14.5px;text-align:left}
+.contact-table thead th{
+  background:var(--navy);color:#fff;font-size:13px;font-weight:700;letter-spacing:.02em;
+  padding:11px 12px;white-space:nowrap;border:0;
+}
+.contact-table thead th:first-child{padding-left:16px}
+.contact-table thead th:last-child{padding-right:16px}
+.contact-table tbody td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:middle}
+.contact-table tbody td:first-child{padding-left:16px}
+.contact-table tbody td:last-child{padding-right:16px}
+.contact-table tbody tr:nth-child(even){background:#f8fafc}
+.contact-table tbody tr.is-hidden{display:none}
+.contact-table tbody tr.row-real{background:#f3fbf5}
+.contact-table tbody tr.row-real:nth-child(even){background:#f3fbf5}
+.contact-table tbody tr.row-emergency .c-duty{color:#a5221a}
+.c-duty{font-weight:800;color:var(--navy);white-space:nowrap}
+.c-name{font-weight:700;white-space:nowrap}
+.c-note{color:#3d5065;white-space:nowrap}
+.tbd{color:#8a99aa;font-weight:500}
+.tbd-btn{
+  border:0;background:none;padding:0;color:#8a99aa;font-weight:600;font-size:13.5px;
+  border-bottom:1px dashed #b8c5d4;line-height:1.4;
+}
+.cell-stack{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.phone-row{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.phone-link{
+  display:inline-flex;align-items:center;gap:5px;font-weight:800;font-size:16.5px;color:var(--navy);
+  text-decoration:none;font-variant-numeric:tabular-nums;letter-spacing:.01em;
+}
+.phone-link svg{width:15px;height:15px;color:var(--green)}
+.phone-link:hover{text-decoration:underline}
+.copy-mini{
+  width:32px;height:32px;border-radius:9px;border:1px solid #c6d2e0;background:#fff;color:var(--navy-2);
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+}
+.copy-mini svg{width:16px;height:16px}
+.copy-mini:active{background:#eef2f6}
+.kakao-chip{
+  display:inline-flex;align-items:center;gap:5px;background:#fee500;color:#3c1e1e;font-weight:800;font-size:13px;
+  padding:5px 10px;border-radius:8px;text-decoration:none;white-space:nowrap;border:1px solid #e6cf00;line-height:1.2;
+}
+.kakao-chip svg{width:14px;height:14px}
+.contact-note{margin-top:12px;font-size:12.5px;color:var(--muted);background:#eef2f6;border-radius:10px;padding:9px 12px}
+
+/* 검색 안내 / 결과 없음 */
+.search-status{display:none;margin:0 0 12px;font-size:13px;color:var(--muted)}
+.search-status.show{display:block}
+.empty-state{
+  display:none;text-align:center;padding:34px 16px;background:var(--card);border:1px dashed #c8d3df;border-radius:var(--radius);color:var(--muted);
+}
+.empty-state.show{display:block}
+.empty-state strong{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}
+.empty-state .sugg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.empty-state .sugg button{border:1px solid #cfd9e4;background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;color:var(--navy-2)}
+
+/* ---------- 푸터 ---------- */
+.site-footer{
+  background:var(--navy-3);color:#9db1c7;padding:22px 16px 34px;font-size:12.5px;line-height:1.7;
+  text-align:center;
+}
+.site-footer strong{color:#e7eef6;font-weight:700}
+
+/* ---------- 라이트박스 ---------- */
+.lightbox{
+  position:fixed;inset:0;z-index:200;background:rgba(6,14,26,.95);
+  display:flex;flex-direction:column;
+}
+.lightbox[hidden]{display:none}
+.lb-bar{
+  flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px;
+  background:rgba(9,21,38,.92);color:#e8f0f8;min-height:52px;
+  padding-top:max(8px,env(safe-area-inset-top));
+}
+.lb-caption{flex:1;min-width:0;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-tools{display:flex;gap:6px;flex:none}
+.lb-btn{
+  min-width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-weight:700;padding:0 10px;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+}
+.lb-btn.close{background:#fff;color:var(--navy)}
+.lb-stage{
+  position:relative;flex:1;min-height:0;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  touch-action:none;cursor:zoom-in;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.lb-stage.zoomed{cursor:grab}
+.lb-stage.dragging{cursor:grabbing}
+#lbImg{
+  max-width:100%;max-height:100%;width:auto;height:auto;
+  user-select:none;-webkit-user-drag:none;pointer-events:none;
+  transform-origin:center center;will-change:transform;
+  transition:transform .16s ease-out;
+}
+.lb-stage.dragging #lbImg,.lb-stage.pinching #lbImg{transition:none}
+.lb-help{
+  flex:none;text-align:center;font-size:11.5px;color:#93a8bf;padding:6px 10px 10px;
+  padding-bottom:max(10px,env(safe-area-inset-bottom));
+}
+
+/* ---------- 토스트 ---------- */
+#toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);
+  background:var(--navy-3);color:#fff;font-size:14px;font-weight:600;
+  padding:12px 18px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.28);
+  opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;
+  z-index:300;max-width:calc(100vw - 32px);text-align:center;line-height:1.45;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:960px){
+  .section-head h2{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+@media print{
+  .site-header{position:static}
+  .quick-nav,.search-box,.lightbox,.contact-toolbar{display:none!important}
+  .card,details.notice,.table-wrap{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ 1페이지 대표 배너 ============ -->
+<div class="top-wrap">
+  <section class="hero-banner" aria-label="사조푸디스트 이천물류센터 외관">
+    <img class="hero-photo" src="assets/hero_foodist.jpg" alt="Foodist 이천물류센터 건물 외관 간판" width="1920" height="1280" fetchpriority="high">
+
+    <div class="ci-badge" aria-label="사조푸디스트 이천물류센터">
+      <span class="ci-sajo">사조푸디스트<svg class="ci-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2C6.5 5 3.3 10.2 4.4 19.4c8.2.9 13.9-3.2 15.8-13.2-3 1.9-5.9 4.2-7.8 8 .1-5 .2-9 .1-12.2z" fill="#5CB232"/></svg></span>
+      <span class="ci-divider" aria-hidden="true"></span>
+      <span class="ci-center">이천물류센터</span>
+    </div>
+
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <div class="hero-text">
+      <p class="eyebrow">현장에서 바로 확인하는</p>
+      <h1><span class="l1">이천1물류센터</span><span class="l2">공지·현장 안내 포털</span></h1>
+      <div class="hero-sub">
+        <span class="chip">최종 업데이트 2027-01-01</span>
+        <span class="chip">이미지 탭 → 크게 보기</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ 스티키 헤더: 검색 + 빠른 이동 ============ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="search-box" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+      <input id="searchInput" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="검색: 92 · 흡연 · 사진 · QR · 비상 · 설비 · 장윤성" aria-label="공지·안내·연락망 검색">
+      <button id="clearSearch" type="button" aria-label="검색어 지우기">✕</button>
+    </div>
+
+    <nav class="quick-nav" aria-label="빠른 이동">
+      <button type="button" data-target="notice" aria-current="true"><span class="dot"></span>공지사항</button>
+      <button type="button" data-target="inbound"><span class="dot"></span>간선 미입고</button>
+      <button type="button" data-target="layout"><span class="dot"></span>적재·구역</button>
+      <button type="button" data-target="safety"><span class="dot"></span>안전·흡연구역</button>
+      <button type="button" data-target="contacts"><span class="dot"></span>연락망</button>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a class="sub" href="smoking.html">흡연장 전용 안내 →</a>
+      <a class="sub" href="entrance.html">출입구 안내도 →</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
+
+  <!-- ========================= 전용 페이지 바로가기 ========================= -->
+  <section class="section-block" id="shortcuts" data-section aria-label="전용 페이지 바로가기">
+    <div class="sub-links">
+      <a class="sub-link-card searchable" href="smoking.html" data-search="흡연장 전용 안내 흡연구역 8곳 3곳 출입구별 현 위치 안내표 10장 안내방송 화재 예방">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18h16" stroke-linecap="round"/><path d="M6 15V6a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v9"/><path d="M18 10c1.5 0 2.5 1 2.5 2.5S20 15 18.5 15H18"/></svg></span>
+        <span class="tx"><strong>흡연장 전용 안내 →</strong><span class="d">흡연구역 8곳 · 출입구 1~10번별 ‘현 위치’ 안내도 · 안내방송 듣기</span></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="sub-link-card alt searchable" href="entrance.html" data-search="작업장 출입구 안내도 출입구 1 10번 위치 1층 적재안내도 출입문 충돌 주의 안전수칙">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span>
+        <span class="tx"><strong>작업장 출입구 안내도 →</strong><span class="d">출입구 1~10번 위치 · 1층 적재안내도 · 출입문 충돌 주의 수칙</span></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========================= 1. 공지사항 ========================= -->
+  <section class="section-block" id="notice" data-section>
+    <div class="section-head">
+      <span class="section-num">1</span>
+      <h2>공지사항</h2>
+      <span class="sub">탭하면 본문이 펼쳐집니다</span>
+    </div>
+
+    <div class="notice-list">
+      <details class="notice searchable" data-search="필독 공지 간선 미입고 무인화 운영 안내 92 73 도크 냉장 실온 냉동 냉동분류장 롤테이너 사진 전체 상품 라벨 메모 카카오톡 채널 QR">
+        <summary>
+          <span class="badge orange">필독</span>
+          <span class="notice-title">[필독] 간선 미입고 무인화 운영 안내</span>
+          <span class="notice-date">2026-12-31</span>
+          <svg class="notice-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="notice-body">
+          <p>간선 미입고(추가입고)분은 현장 담당자와 대면하지 않고, <strong>온도별 지정 구역에 직접 적재한 뒤 카카오톡 채널로 사진과 메모를 전송</strong>하는 방식으로 운영합니다.</p>
+          <ul>
+            <li><strong>92번 도크</strong> 앞 붉은 구역 → 냉장·실온 상품 적재</li>
+            <li><strong>73번 도크</strong> 앞 붉은 구역(냉동분류장) → 냉동 상품 적재</li>
+            <li>적재 후 카카오톡 채널 <strong>이천1물류 주간 간선추가입고 방</strong>으로 <strong>필수 사진 3종(전체·상품·라벨)</strong>과 메모 전송</li>
+          </ul>
+          <div class="callout warn">사진 누락 시 상품 분실 등의 문제에 대해 당사가 책임지지 않습니다.</div>
+          <a class="inline-link" href="#inbound">간선 미입고 안내 자세히 보기 →</a>
+        </div>
+      </details>
+
+      <details class="notice searchable" data-search="안내 공지 지정 흡연구역 8곳 준수 화재 예방 흡연 공초 금지 차량 내부 금지 안전">
+        <summary>
+          <span class="badge green">안내</span>
+          <span class="notice-title">[안내] 지정 흡연구역(8곳) 준수 및 화재 예방</span>
+          <span class="notice-date">2026-12-30</span>
+          <svg class="notice-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="notice-body">
+          <p>흡연구역이 기존 3곳에서 <strong>지정 흡연구역 8곳</strong>으로 변경되었습니다.</p>
+          <ul>
+            <li>흡연은 <strong>지정된 흡연구역 8곳에서만</strong> 가능합니다.</li>
+            <li>지정 구역 외 장소와 <strong>차량 내부 흡연은 금지</strong>합니다.</li>
+            <li>공초(담배꽁초)는 지정된 곳에 버리고, 화기·가연물을 주의해 주세요.</li>
+          </ul>
+          <div class="callout">모든 지정 구역은 동일하게 '흡연' 표기로 운영하며, 구역 위치는 <strong>안전·흡연구역</strong> 섹션의 전·후 비교 지도에서 확인할 수 있습니다.</div>
+          <a class="inline-link" href="#safety">흡연구역 위치 보기 →</a>
+        </div>
+      </details>
+
+      <details class="notice searchable" data-search="안내 공지 출입문 충돌 주의 안전 보행 천천히 열기 작업자 이동 문">
+        <summary>
+          <span class="badge green">안내</span>
+          <span class="notice-title">[안내] 출입문 충돌 주의</span>
+          <span class="notice-date">2026-12-24</span>
+          <svg class="notice-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="notice-body">
+          <ul>
+            <li>문 너머에 <strong>작업자가 이동 중일 수 있습니다.</strong> 문을 열 때 특히 주의해 주세요.</li>
+            <li><strong>문이 열리면 충돌할 수 있으니</strong> 보행 시 주의하고, 문을 천천히 열어 주세요.</li>
+            <li>출입문 옆에 부착된 안전 경고문을 확인해 주세요.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="admin-memo">
+      <span aria-hidden="true">📝</span>
+      <span><strong>관리자 메모:</strong> 공지 추가·수정 요청 시 이천1물류 안내 담당자에게 전달</span>
+    </div>
+  </section>
+
+  <!-- ========================= 2. 간선 미입고 안내 ========================= -->
+  <section class="section-block" id="inbound" data-section>
+    <div class="section-head">
+      <span class="section-num">2</span>
+      <h2>간선 미입고 안내</h2>
+      <span class="sub">도크별 적재 → 사진·메모 전송</span>
+    </div>
+    <p class="section-lead">대면 없이 <strong>온도별 지정 구역에 적재</strong>하고, <strong>필수 사진 3종과 메모</strong>를 카카오톡 채널로 보내면 접수가 완료됩니다.</p>
+
+    <div class="grid">
+      <!-- 도크 카드 -->
+      <article class="card dock-card cold searchable" data-search="92 92번 도크 냉장 실온 적재 원칙 붉은 구역 롤테이너 직접 적재 신선">
+        <div class="card-head"><span class="chip" style="background:#e6f4fa;color:#0c6786">냉장 · 실온</span></div>
+        <p class="dock-no">92번 도크<small>냉장·실온</small></p>
+        <div class="dock-where"><span class="pin" aria-hidden="true"></span><span><strong>92번 도크 앞 붉은 구역</strong>의 롤테이너에 냉장·실온 상품을 적재합니다.</span></div>
+        <div class="tag-row">
+          <span class="chip" style="background:#e6f4fa;color:#0c6786">냉장</span>
+          <span class="chip" style="background:#e6f4fa;color:#0c6786">실온</span>
+          <span class="chip">붉은 구역 = 적재 위치</span>
+        </div>
+      </article>
+
+      <article class="card dock-card frozen searchable" data-search="73 73번 도크 냉동 냉동분류장 적재 원칙 붉은 구역 롤테이너 직접 적재">
+        <div class="card-head"><span class="chip" style="background:#e8ecfb;color:#2f48a0">냉동</span></div>
+        <p class="dock-no">73번 도크<small>냉동분류장</small></p>
+        <div class="dock-where"><span class="pin" aria-hidden="true"></span><span><strong>73번 도크 앞 붉은 구역(냉동분류장)</strong>의 롤테이너에 냉동 상품을 적재합니다.</span></div>
+        <div class="tag-row">
+          <span class="chip" style="background:#e8ecfb;color:#2f48a0">냉동</span>
+          <span class="chip" style="background:#e8ecfb;color:#2f48a0">냉동분류장</span>
+          <span class="chip">붉은 구역 = 적재 위치</span>
+        </div>
+      </article>
+
+      <!-- 필수 사진 3종 -->
+      <article class="card span-2 searchable" data-search="필수 사진 3종 전체 상품 라벨 메모 전송 사진 누락 책임 증빙 카메라">
+        <div class="card-head"><span class="badge navy">증빙</span><h3>필수 사진 3종 + 메모 전송</h3></div>
+        <p>롤테이너에 상품을 적재한 뒤, 아래 <strong>3장의 사진</strong>을 반드시 촬영해 전송해 주세요.</p>
+        <ol class="photo-steps">
+          <li><span class="num">① 전체사진</span><strong>전체사진</strong><span class="desc">적재 위치 확인</span></li>
+          <li><span class="num">② 상품사진</span><strong>상품사진</strong><span class="desc">외관·수량 확인</span></li>
+          <li><span class="num">③ 라벨사진</span><strong>라벨사진</strong><span class="desc">제품명·유통기한 확인</span></li>
+        </ol>
+        <div class="memo-callout">
+          <strong>메모 전송도 꼭 함께!</strong> 사진만으로 알 수 없는 내용은 한 줄 메모로 남겨 주세요.
+          <div class="memo-example">예) 92번 도크 냉장 입고 — 한 줄 메모도 함께 보내요</div>
+        </div>
+        <div class="warn-callout">⚠️ 사진 누락 시 상품 분실 등의 문제에 대해 당사가 책임지지 않습니다.</div>
+      </article>
+
+      <!-- 카카오톡 채널 -->
+      <article class="card span-2 kakao-card searchable" data-search="카카오톡 채널 이천1물류 주간 간선추가입고 방 ic1_inbound 1:1 채팅 QR 입장 링크 http pf.kakao.com _BjfDX chat 알림">
+        <div class="card-head"><span class="badge" style="background:#fee500;color:#3c1e1e">카카오톡 채널</span><h3>이천1물류 주간 간선추가입고 방</h3></div>
+        <div class="kakao-top">
+          <div class="kakao-info">
+            <p>사진과 메모는 이 채널 <strong>1:1 채팅</strong>으로 보내면 됩니다. 아래 버튼을 누르거나 QR을 찍어 바로 입장하세요.</p>
+            <span class="kakao-id" id="channelIdText">검색 ID <b>ic1_inbound</b></span>
+            <p style="font-size:12.5px;color:var(--muted);margin:0">채널 공개 ON / 검색 허용 OFF · 링크를 눌러도 안 되면 카카오톡에서 채널을 검색하거나 QR을 찍어 주세요.</p>
+            <div class="btn-row">
+              <a class="btn btn-kakao" href="http://pf.kakao.com/_BjfDX/chat" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 2.8 6.2 2.8 10.1c0 2.5 1.7 4.7 4.2 6-.2.8-.7 2.4-.8 2.8 0 .5.2.5.5.3.3-.2 2.6-1.8 3.7-2.5.5.1 1 .1 1.6.1 5.1 0 9.2-3.2 9.2-7.1S17.1 3 12 3z"/></svg>
+                1:1 채팅으로 입장
+              </a>
+              <button class="btn btn-outline" type="button" data-copy-text="ic1_inbound" data-copy-toast="채널 검색 ID(ic1_inbound)를 복사했습니다.">채널 ID 복사</button>
+            </div>
+          </div>
+          <figure class="kakao-qr-wrap" style="margin:0">
+            <button class="kakao-qr-btn" type="button" data-lightbox="assets/kakao_qr.png" data-caption="카카오톡 채널 입장 QR — 이천1물류 주간 간선추가입고 방" aria-label="카카오톡 채널 입장 QR 크게 보기">
+              <img src="assets/kakao_qr.png" alt="이천1물류 주간 간선추가입고 방 카카오톡 채널 입장 QR 코드" width="375" height="405">
+            </button>
+            <figcaption class="qr-cap">QR 탭 → 크게 보기<br>휴대폰 카메라로 찍어도 입장</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 업무플로우 이미지 -->
+      <figure class="card img-card searchable" data-search="간선 미입고 무인화 업무플로우 6단계 흐름도 발생 채널 입장 적재 증빙 전송 접수 검수 출고 완료 사진">
+        <button class="img-btn" type="button" data-lightbox="assets/flow_unmanned.webp" data-caption="간선 미입고 무인화 업무플로우 (6단계)" aria-label="간선 미입고 무인화 업무플로우 6단계 이미지 확대">
+          <img src="assets/flow_unmanned.webp" alt="간선 미입고 무인화 업무플로우 6단계 흐름도: 발생, 채널 입장, 적재, 증빙 전송, 접수·검수, 출고 완료" width="1920" height="1080" loading="lazy" style="--ar:1920 / 1080">
+          <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6" stroke-linecap="round"/></svg>탭하여 확대</span>
+        </button>
+        <figcaption>
+          <h3>간선 미입고 무인화 업무플로우 (6단계)</h3>
+          <div class="flow-steps">
+            <div><b>STEP 01 · 발생</b>간선 미입고·추가입고 발생</div>
+            <div><b>STEP 02 · 채널 입장</b>QR 스캔 · 매뉴얼 확인</div>
+            <div><b>STEP 03 · 적재</b>온도별 지정 구역 적재</div>
+            <div><b>STEP 04 · 증빙 전송</b>필수 사진 3종·메모 전송</div>
+            <div><b>STEP 05 · 접수·검수</b>관리자 알림 수신·원격 확인</div>
+            <div><b>STEP 06 · 출고 완료</b>분류·야간 간선 상차 완료</div>
+          </div>
+        </figcaption>
+      </figure>
+
+      <!-- QR 사용 매뉴얼 이미지 -->
+      <figure class="card img-card searchable" data-search="간선추가입고 QR 사용 매뉴얼 현장 게시 카메라 스캔 채팅방 열기 사진 보내기 입고 방법 위치도">
+        <button class="img-btn" type="button" data-lightbox="assets/qr_manual.webp" data-caption="간선추가입고 QR 사용 매뉴얼 (현장 게시용)" aria-label="간선추가입고 QR 사용 매뉴얼 이미지 확대">
+          <img src="assets/qr_manual.webp" alt="간선추가입고 QR 사용 매뉴얼: 1 QR코드 찍기, 2 채팅방 열기, 3 사진 보내기" width="1400" height="1980" loading="lazy" style="--ar:1400 / 1980">
+          <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6" stroke-linecap="round"/></svg>탭하여 확대</span>
+        </button>
+        <figcaption>
+          <h3>간선추가입고 QR 사용 매뉴얼</h3>
+          <ul>
+            <li><strong>① QR코드 찍기</strong> — 휴대폰 카메라로 오른쪽 QR을 비추고 화면에 뜨는 노란색 링크 누르기</li>
+            <li><strong>② 채팅방 열기</strong> — 채팅하기 버튼을 누르고 채팅방 하단의 <em>입고 방법(매뉴얼)·위치도</em> 메시지 확인</li>
+            <li><strong>③ 사진 보내기</strong> — 전체사진·상품사진·라벨사진(배송처가 명확하게 보이도록)을 보내기</li>
+          </ul>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ========================= 3. 적재·구역 안내 ========================= -->
+  <section class="section-block" id="layout" data-section>
+    <div class="section-head">
+      <span class="section-num">3</span>
+      <h2>적재·구역 안내</h2>
+      <span class="sub">1층 적재안내도 · D·E 구역 구획도</span>
+    </div>
+    <p class="section-lead">적재 위치(붉은 점)와 구역 배치를 확인하세요. 이미지를 탭하면 크게 확대됩니다.</p>
+
+    <div class="grid">
+      <figure class="card img-card searchable" data-search="1층 적재안내도 지도 도면 92번 도크 73번 도크 냉장 실온 냉동 냉동분류장 로비 진행방향 롤테이너 붉은 점 위치">
+        <button class="img-btn" type="button" data-lightbox="assets/floor1_map.webp" data-caption="1층 적재안내도 — 붉은 점이 적재 위치 (92번 도크 · 73번 도크)" aria-label="1층 적재안내도 이미지 확대">
+          <img src="assets/floor1_map.webp" alt="이천1물류 1층 적재안내도: 92번 도크(냉장·실온)와 73번 도크(냉동) 위치, 로비, 진행방향 표시" width="1920" height="1081" loading="lazy" style="--ar:1920 / 1081">
+          <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6" stroke-linecap="round"/></svg>탭하여 확대</span>
+        </button>
+        <figcaption>
+          <h3>1층 적재안내도</h3>
+          <ul>
+            <li>🔴 <strong>붉은 점</strong> = 롤테이너 적재 위치</li>
+            <li><strong>92번 도크</strong>(냉장·실온) · <strong>73번 도크</strong>(냉동·냉동분류장) · 로비 · 진행방향 표시</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <figure class="card img-card searchable" data-search="D E 구역 구획도 배치 구상안 v01 2x4 격자 A-1 A-4 B-1 B-4 냉장 냉동 사업장 상품 배치">
+        <button class="img-btn" type="button" data-lightbox="assets/zone_de_v01.webp" data-caption="D·E 구역 구획도 및 사업장·상품 배치 구상안 (v01)" aria-label="D·E 구역 구획도 및 배치 구상안 이미지 확대">
+          <img src="assets/zone_de_v01.webp" alt="D·E 구역 구획도 및 사업장·상품 배치 구상안 v01: D 2×4 격자 A-1~A-4, E 2×4 격자 B-1~B-4" width="1600" height="900" loading="lazy" style="--ar:1600 / 900">
+          <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6" stroke-linecap="round"/></svg>탭하여 확대</span>
+        </button>
+        <figcaption>
+          <h3>D·E 구역 구획도 및 배치 구상안 (v01)</h3>
+          <ul>
+            <li><strong>D 구역</strong> 2×4 격자 (A-1 ~ A-4) · <strong>E 구역</strong> 2×4 격자 (B-1 ~ B-4)</li>
+            <li>사업장 구분과 주요 적재 상품 배치 <strong>구상안</strong> — 현장 적용 시 조정 가능</li>
+          </ul>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ========================= 4. 안전·흡연구역 ========================= -->
+  <section class="section-block" id="safety" data-section>
+    <div class="section-head">
+      <span class="section-num">4</span>
+      <h2>안전·흡연구역</h2>
+      <span class="sub">안전수칙 포스터 · 흡연구역 8곳</span>
+    </div>
+    <p class="section-lead">화재 예방과 장비 운행 안전수칙, 그리고 지정 흡연구역 위치를 확인하세요.</p>
+
+    <div class="grid">
+      <figure class="card img-card searchable" data-search="물류센터 안전수칙 포스터 화재안전 4항목 지게차 EPT 3항목 지정 외 흡연 공초 금지 문어발 전열기구 충전소 가연물 과충전 소화기 비상구 입식 좌식 전동파렛트트럭 안전모 안전화">
+        <button class="img-btn" type="button" data-lightbox="assets/safety_poster.webp" data-caption="물류센터 안전수칙 포스터 — 화재안전 4항목 · 장비 운행 3항목" aria-label="물류센터 안전수칙 포스터 확대">
+          <img src="assets/safety_poster.webp" alt="물류센터 화재안전 수칙 4항목과 물류장비 운행 안전 수칙 3항목 포스터" width="832" height="1173" loading="lazy" style="--ar:832 / 1173">
+          <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6" stroke-linecap="round"/></svg>탭하여 확대</span>
+        </button>
+        <figcaption>
+          <h3>물류센터 안전수칙 포스터</h3>
+          <p style="font-size:13.5px;font-weight:700;color:#a5221a;margin:6px 0 2px">🔥 화재안전 4항목 · 작은 불씨 하나가 물류센터 전체를 위험합니다</p>
+          <ul class="checklist">
+            <li>지정 외 흡연·공초 금지</li>
+            <li>문어발·전열기구 금지</li>
+            <li>충전소 가연물·과충전 금지</li>
+            <li>소화기 비치·비상구 확보</li>
+          </ul>
+          <p style="font-size:13.5px;font-weight:700;color:#a84a0a;margin:12px 0 2px">🦺 물류장비 운행 3항목 · 안전모·안전화 착용 후 운행</p>
+          <ul class="checklist">
+            <li>입식 지게차 — 안전모·안전화 착용 후 운행</li>
+            <li>좌식 지게차 — 안전모·안전화 착용 후 운행</li>
+            <li>전동파렛트트럭(EPT) — 안전모·안전화 착용 후 작업</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <figure class="card img-card searchable" data-search="흡연구역 안내 흡연 구역 전 후 비교 변경 전 3곳 변경 후 8곳 지정 구역 외 차량 내부 흡연 금지 지도 화재 예방">
+        <button class="img-btn" type="button" data-lightbox="assets/smoking_map.webp" data-caption="이천물류센터 흡연구역 변경 전·후 비교 — 3곳 → 8곳" aria-label="흡연구역 전·후 비교 지도 확대">
+          <img src="assets/smoking_map.webp" alt="이천물류센터 흡연구역 변경 전·후 비교 지도: 변경 전 3곳, 변경 후 8곳 지정 흡연 구역 표시" width="1600" height="823" loading="lazy" style="--ar:1600 / 823">
+          <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6" stroke-linecap="round"/></svg>탭하여 확대</span>
+        </button>
+        <figcaption>
+          <h3>흡연구역 안내 (전·후 비교)</h3>
+          <ul>
+            <li><strong>변경 전 3곳 → 변경 후 8곳</strong>, 지정 구역 외 흡연 금지</li>
+            <li>모든 지정 구역은 동일하게 '흡연' 표기로 운영하며, <strong>구역 외 및 차량 내부 흡연은 금지</strong>합니다.</li>
+          </ul>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ========================= 5. 비상·현장 연락망 ========================= -->
+  <section class="section-block" id="contacts" data-section>
+    <div class="section-head">
+      <span class="section-num">5</span>
+      <h2>비상·현장 연락망</h2>
+      <span class="sub">업무 · 이름 · 연락처 · 비고(소속)</span>
+    </div>
+
+    <div class="contact-toolbar">
+      <span class="hint">연락처는 <strong>전체 복사</strong>하거나 <strong>공유</strong>해 카카오톡·문자에 바로 붙여넣을 수 있습니다.</span>
+      <button class="btn btn-navy btn-sm" type="button" id="copyAllContacts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+        전체 연락망 복사
+      </button>
+      <button class="btn btn-green btn-sm" type="button" id="shareContacts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4M8.6 13.4l6.8 4"/></svg>
+        연락망 공유
+      </button>
+    </div>
+
+    <div class="table-wrap">
+      <table class="contact-table" id="contactTable">
+        <thead>
+          <tr>
+            <th scope="col">업무</th>
+            <th scope="col">이름</th>
+            <th scope="col">연락처</th>
+            <th scope="col">비고(소속)</th>
+          </tr>
+        </thead>
+        <tbody id="contactBody"><!-- JS(CONTACTS 배열)로 렌더링 --></tbody>
+      </table>
+    </div>
+
+    <p class="contact-note">ℹ️ 외부 공개 사이트 특성상 개인 휴대폰 번호 대신 대표번호·업무폰·내선 번호 사용을 권장합니다.</p>
+  </section>
+
+  <div class="empty-state" id="emptyState">
+    <strong>검색 결과가 없습니다.</strong>
+    다른 키워드로 검색하거나 아래 추천 키워드를 눌러 보세요.
+    <div class="sugg">
+      <button type="button" data-suggest="92">92</button>
+      <button type="button" data-suggest="흡연">흡연</button>
+      <button type="button" data-suggest="사진">사진</button>
+      <button type="button" data-suggest="QR">QR</button>
+      <button type="button" data-suggest="비상">비상</button>
+      <button type="button" data-suggest="설비">설비</button>
+      <button type="button" data-suggest="경비">경비</button>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <strong>이천1물류센터 현장 안내 포털</strong> · 외부 검색 차단 적용 · 최종 업데이트 2027-01-01<br>
+  검색엔진 수집 차단(noindex, nofollow · robots.txt)이 적용된 사내 안내용 페이지입니다. 링크는 관계자에게만 공유해 주세요.<br>
+  <a href="smoking.html" style="color:#bcd2e8">흡연장 전용 안내</a> · <a href="entrance.html" style="color:#bcd2e8">작업장 출입구 안내도</a>
+</footer>
+
+<!-- 라이트박스 모달 -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="lb-bar">
+    <span class="lb-caption" id="lbCaption"></span>
+    <div class="lb-tools">
+      <button class="lb-btn" type="button" id="lbZoomOut" aria-label="축소">−</button>
+      <button class="lb-btn" type="button" id="lbZoomIn" aria-label="확대">+</button>
+      <button class="lb-btn close" type="button" id="lbClose" aria-label="닫기">✕ 닫기</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lbStage">
+    <img id="lbImg" alt="">
+  </div>
+  <div class="lb-help">두 손가락으로 확대·이동 · 더블탭 확대 · ESC 또는 바깥을 탭하면 닫힙니다</div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   [1] 비상·현장 연락망 데이터 — 이 배열 한 곳만 수정하면
+       표 · 전체 복사 · 공유 텍스트 · 검색에 동시에 반영됩니다.
+   ------------------------------------------------------------
+   필드 설명
+     duty     : 업무 (1열)
+     name     : 이름 (2열) — 비우면 "(입력 예정)"으로 표시
+     phone    : 연락처 (3열) — 번호를 넣으면 tel: 전화 걸기 + 복사 버튼 자동 표시
+     note     : 비고(소속) (4열)
+     kakao    : true면 연락처 칸에 카카오톡 채널 링크(카톡 ic1_inbound) 표시
+     keywords : 검색에 추가로 걸리는 키워드
+   ※ phone·name을 ""로 두면 자리표시자로 표시됩니다. 실제 값만 넣으면 됩니다.
+   ============================================================ */
+const CONTACTS = [
+  {
+    duty: "주간지원",
+    name: "장윤성",
+    phone: "010-5367-7748",
+    note: "사조푸디스트",
+    keywords: "주간지원 담당 장윤성 사조푸디스트 업무폰"
+  },
+  {
+    duty: "화재·응급",
+    name: "119 안전신고센터",
+    phone: "119",
+    note: "공공 긴급번호",
+    keywords: "비상 긴급 화재 응급 구급 119 소방 안전신고센터"
+  },
+  {
+    duty: "범죄·질서 신고",
+    name: "경찰청",
+    phone: "112",
+    note: "공공 긴급번호",
+    keywords: "비상 긴급 범죄 질서 신고 경찰 112"
+  },
+  {
+    duty: "간선·입고 운영",
+    name: "",
+    phone: "",
+    note: "92·73번 도크",
+    kakao: true,
+    keywords: "간선 입고 미입고 추가입고 92 73 도크 냉장 실온 냉동 냉동분류장 카카오톡 채널 ic1_inbound 업무폰"
+  },
+  {
+    duty: "현장 작업·지게차",
+    name: "",
+    phone: "",
+    note: "협력사 대표",
+    keywords: "현장 작업 지게차 협력사 대표 하도급 EPT 전동파렛트트럭 업무폰"
+  },
+  {
+    duty: "시설·설비 / 냉동",
+    name: "",
+    phone: "",
+    note: "유지보수",
+    keywords: "시설 설비 냉동 냉장 냉동창고 유지보수 고장 전기 보수 업무폰"
+  },
+  {
+    duty: "경비실 / 출입문",
+    name: "",
+    phone: "",
+    note: "내선 / 업무폰",
+    keywords: "경비 경비실 출입문 출입 안내 내선 초인종 방문 차량"
+  }
+];
+
+/* 카카오톡 채널 (간선·입고 운영 행 연락처에 연결) */
+const KAKAO_CHANNEL = {
+  name: "이천1물류 주간 간선추가입고 방",
+  id: "ic1_inbound",
+  url: "http://pf.kakao.com/_BjfDX/chat"
+};
+
+/* ============================================================
+   [2] 연락망 표 렌더링 + 복사/공유
+   ============================================================ */
+const PHONE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4.5 4.5h4l2 5-2.5 1.8a12 12 0 0 0 5.2 5.2l1.8-2.5 5 2v4a1.5 1.5 0 0 1-1.7 1.5A16 16 0 0 1 3 6.2 1.5 1.5 0 0 1 4.5 4.5z"/></svg>';
+const COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>';
+const KAKAO_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 2.8 6.2 2.8 10.1c0 2.5 1.7 4.7 4.2 6-.2.8-.7 2.4-.8 2.8 0 .5.2.5.5.3.3-.2 2.6-1.8 3.7-2.5.5.1 1 .1 1.6.1 5.1 0 9.2-3.2 9.2-7.1S17.1 3 12 3z"/></svg>';
+
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function digitsOnly(s){ return String(s || "").replace(/[^0-9+\-]/g, ""); }
+
+/* 연락처 칸의 텍스트 (전체 복사·검색용) */
+function contactCellText(c){
+  const parts = [];
+  if(c.phone) parts.push(c.phone);
+  if(c.kakao) parts.push(`카톡 ${KAKAO_CHANNEL.id}` + (c.phone ? "" : ` (${KAKAO_CHANNEL.url}) / 업무폰 입력 예정`));
+  if(!parts.length) return "(입력 예정)";
+  return parts.join(" / ");
+}
+
+/* 전체 연락망 복사·공유용 텍스트 — 탭/줄바꿈으로 정돈한 표 형식 */
+function buildContactSheet(){
+  const lines = [];
+  lines.push("[이천1물류센터 비상·현장 연락망] (2027-01-01 기준)");
+  lines.push(["업무", "이름", "연락처", "비고(소속)"].join("\t"));
+  CONTACTS.forEach(c => {
+    lines.push([
+      c.duty || "",
+      c.name || "(입력 예정)",
+      contactCellText(c),
+      c.note || ""
+    ].join("\t"));
+  });
+  lines.push("※ 흡연은 지정 흡연구역(8곳)에서만 · 92번 도크(냉장·실온) / 73번 도크(냉동분류장)");
+  return lines.join("\n");
+}
+
+function renderContacts(){
+  const body = document.getElementById("contactBody");
+  if(!body) return;
+  body.innerHTML = CONTACTS.map((c, i) => {
+    const isEmergency = /119|112/.test(c.phone || "");
+    const isReal = !!(c.phone && !isEmergency);
+    const rowCls = [];
+    if(isEmergency) rowCls.push("row-emergency");
+    if(isReal) rowCls.push("row-real");
+    const searchStr = [c.duty, c.name, c.phone, c.note, c.kakao ? KAKAO_CHANNEL.id + " 카카오톡 채널" : "", c.keywords].filter(Boolean).join(" ");
+
+    /* 이름 칸 */
+    const nameCell = c.name
+      ? `<span class="c-name">${esc(c.name)}</span>`
+      : `<button class="tbd-btn" type="button" data-missing="${esc(c.duty)} 이름">(입력 예정)</button>`;
+
+    /* 연락처 칸 */
+    let numCell = "";
+    if(c.phone){
+      const d = digitsOnly(c.phone);
+      numCell += `<div class="phone-row">
+        <a class="phone-link" href="tel:${esc(d)}" aria-label="${esc(c.duty)} ${esc(c.phone)} 전화 걸기">${PHONE_ICON}${esc(c.phone)}</a>
+        <button class="copy-mini" type="button" data-copy-text="${esc(c.phone)}" data-copy-toast="${esc(c.duty)} 번호(${esc(c.phone)})를 복사했습니다." aria-label="${esc(c.phone)} 번호 복사" title="번호 복사">${COPY_ICON}</button>
+      </div>`;
+    }
+    if(c.kakao){
+      numCell += `<div class="phone-row">
+        <a class="kakao-chip" href="${esc(KAKAO_CHANNEL.url)}" target="_blank" rel="noopener">${KAKAO_ICON}카톡 ${esc(KAKAO_CHANNEL.id)}</a>
+      </div>`;
+      if(!c.phone){
+        numCell += `<button class="tbd-btn" type="button" data-missing="${esc(c.duty)} 업무폰">(업무폰 입력 예정)</button>`;
+      }
+    }
+    if(!c.phone && !c.kakao){
+      numCell = `<button class="tbd-btn" type="button" data-missing="${esc(c.duty)} 연락처">(입력 예정)</button>`;
+    }
+
+    /* 비고 칸 */
+    const noteCell = c.note ? esc(c.note) : `<span class="tbd">(입력 예정)</span>`;
+
+    return `<tr class="searchable ${rowCls.join(" ")}" data-index="${i}" data-search="${esc(searchStr)}">
+      <td class="c-duty">${esc(c.duty)}</td>
+      <td class="c-name">${nameCell}</td>
+      <td class="c-num"><div class="cell-stack">${numCell}</div></td>
+      <td class="c-note">${noteCell}</td>
+    </tr>`;
+  }).join("");
+}
+
+/* 토스트 */
+let toastTimer = null;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+}
+
+/* 클립보드 복사 (구형 브라우저·file:// 대비 fallback 포함) */
+function copyText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    return navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+function legacyCopy(text){
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+/* 문서 클릭 위임: 복사 버튼 / 자리표시자 안내 / 추천 검색어 */
+document.addEventListener("click", e => {
+  const copyBtn = e.target.closest("[data-copy-text]");
+  if(copyBtn){
+    copyText(copyBtn.dataset.copyText).then(() => toast(copyBtn.dataset.copyToast || "복사했습니다."));
+    return;
+  }
+  const missing = e.target.closest("[data-missing]");
+  if(missing){
+    toast(missing.dataset.missing + "은(는) 아직 입력되지 않았습니다. 관리자 메모: CONTACTS 배열에 실제 값을 입력하세요.");
+    return;
+  }
+  const sugg = e.target.closest("[data-suggest]");
+  if(sugg){ setQuery(sugg.dataset.suggest); return; }
+});
+
+/* 전체 연락망 복사 / 공유 */
+document.getElementById("copyAllContacts").addEventListener("click", () => {
+  copyText(buildContactSheet()).then(() => toast("전체 연락망을 복사했습니다. 카카오톡·문자에 붙여넣어 보내세요."));
+});
+document.getElementById("shareContacts").addEventListener("click", () => {
+  const text = buildContactSheet();
+  if(navigator.share){
+    navigator.share({ title: "이천1물류센터 비상·현장 연락망", text }).catch(err => {
+      if(err && err.name === "AbortError") return; // 사용자가 공유 취소
+      copyText(text).then(() => toast("공유를 열 수 없어 클립보드에 복사했습니다."));
+    });
+  } else {
+    copyText(text).then(() => toast("공유 기능이 없는 브라우저라 클립보드에 자동 복사했습니다."));
+  }
+});
+
+/* ============================================================
+   [3] 검색 (공지·안내 카드 + 연락망 표 4개 열 전체 실시간 필터)
+   ============================================================ */
+const searchInput = document.getElementById("searchInput");
+const clearBtn = document.getElementById("clearSearch");
+const statusEl = document.getElementById("searchStatus");
+const emptyEl = document.getElementById("emptyState");
+
+function norm(s){ return String(s || "").toLowerCase().replace(/\s+/g, " ").trim(); }
+
+function applyFilter(){
+  const q = norm(searchInput.value);
+  clearBtn.classList.toggle("show", searchInput.value.length > 0);
+  const tokens = q.split(" ").filter(Boolean);
+  const searching = tokens.length > 0;
+  let shownCount = 0;
+
+  document.querySelectorAll("[data-section]").forEach(sec => {
+    let visibleInSec = 0;
+    sec.querySelectorAll(".searchable").forEach(el => {
+      if(!searching){ el.classList.remove("is-hidden"); visibleInSec++; return; }
+      const hay = norm(el.dataset.search || el.textContent);
+      const compact = hay.replace(/ /g, "");
+      const hit = tokens.every(t => hay.includes(t) || compact.includes(t.replace(/ /g, "")));
+      el.classList.toggle("is-hidden", !hit);
+      if(hit) visibleInSec++;
+      // 검색 중에는 일치하는 공지를 자동으로 펼쳐 본문까지 보여 줍니다.
+      if(el.tagName === "DETAILS") el.open = searching && hit;
+    });
+    sec.classList.toggle("is-filtered-out", searching && visibleInSec === 0);
+    shownCount += visibleInSec;
+  });
+
+  statusEl.classList.toggle("show", searching);
+  statusEl.textContent = searching && shownCount > 0
+    ? `‘${searchInput.value.trim()}’ 검색 결과 ${shownCount}건`
+    : "";
+  emptyEl.classList.toggle("show", searching && shownCount === 0);
+}
+
+function setQuery(v){
+  searchInput.value = v;
+  applyFilter();
+  if(v){
+    const first = document.querySelector("[data-section]:not(.is-filtered-out)");
+    if(first) first.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  searchInput.focus({ preventScroll: true });
+}
+
+searchInput.addEventListener("input", applyFilter);
+searchInput.addEventListener("search", applyFilter);
+clearBtn.addEventListener("click", () => { searchInput.value = ""; applyFilter(); searchInput.focus(); });
+searchInput.addEventListener("keydown", e => {
+  if(e.key === "Escape" && searchInput.value){ searchInput.value = ""; applyFilter(); }
+});
+
+/* ============================================================
+   [4] 빠른 이동 탭 + 현재 섹션 표시
+   ============================================================ */
+const navButtons = Array.from(document.querySelectorAll(".quick-nav button"));
+navButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const target = document.getElementById(btn.dataset.target);
+    if(!target) return;
+    if(target.classList.contains("is-filtered-out")){ searchInput.value = ""; applyFilter(); }
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    setActive(btn.dataset.target);
+  });
+});
+function setActive(id){
+  navButtons.forEach(b => b.setAttribute("aria-current", b.dataset.target === id ? "true" : "false"));
+  const active = navButtons.find(b => b.dataset.target === id);
+  if(active && active.parentElement && active.parentElement.scrollTo){
+    const nav = active.parentElement;
+    const left = active.offsetLeft - nav.clientWidth / 2 + active.clientWidth / 2;
+    nav.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+  }
+}
+if("IntersectionObserver" in window){
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(en => { if(en.isIntersecting) setActive(en.target.id); });
+  }, { rootMargin: "-38% 0px -55% 0px", threshold: 0 });
+  document.querySelectorAll("[data-section]").forEach(s => {
+    if(navButtons.some(b => b.dataset.target === s.id)) obs.observe(s);
+  });
+}
+
+/* ============================================================
+   [5] 라이트박스 — 탭 확대 / 핀치·휠·버튼 줌 / 드래그 이동 / ESC·바깥 탭 닫기
+   ============================================================ */
+const lb = document.getElementById("lightbox");
+const lbStage = document.getElementById("lbStage");
+const lbImg = document.getElementById("lbImg");
+const lbCaption = document.getElementById("lbCaption");
+const lbZoomIn = document.getElementById("lbZoomIn");
+const lbZoomOut = document.getElementById("lbZoomOut");
+const lbClose = document.getElementById("lbClose");
+
+const lbState = { scale: 1, tx: 0, ty: 0, pointers: new Map(), pinching: false, startDist: 0, startScale: 1, startTx: 0, startTy: 0, startMidX: 0, startMidY: 0, startX: 0, startY: 0, downX: 0, downY: 0, moved: false, lastTap: 0 };
+
+const MIN_SCALE = 1, MAX_SCALE = 6;
+
+function lbClamp(){
+  const s = lbState.scale;
+  if(s <= 1.01){ lbState.tx = 0; lbState.ty = 0; return; }
+  const rect = lbImg.getBoundingClientRect();
+  const baseW = rect.width / s, baseH = rect.height / s;
+  const maxTx = Math.max(0, (baseW * s - lbStage.clientWidth) / 2 + 48);
+  const maxTy = Math.max(0, (baseH * s - lbStage.clientHeight) / 2 + 48);
+  lbState.tx = Math.min(maxTx, Math.max(-maxTx, lbState.tx));
+  lbState.ty = Math.min(maxTy, Math.max(-maxTy, lbState.ty));
+}
+function lbApply(){
+  lbClamp();
+  lbImg.style.transform = `translate(${lbState.tx}px, ${lbState.ty}px) scale(${lbState.scale})`;
+  lbStage.classList.toggle("zoomed", lbState.scale > 1.01);
+}
+function lbSetScale(next){
+  next = Math.min(MAX_SCALE, Math.max(MIN_SCALE, next));
+  if(next <= 1.01){ next = 1; lbState.tx = 0; lbState.ty = 0; }
+  lbState.scale = next;
+  lbApply();
+}
+function lbOpen(src, caption){
+  lbImg.src = src;
+  lbImg.alt = caption || "";
+  lbCaption.textContent = caption || "";
+  lbState.scale = 1; lbState.tx = 0; lbState.ty = 0; lbState.pointers.clear(); lbState.pinching = false;
+  lbImg.style.transform = "";
+  lb.hidden = false;
+  document.body.style.overflow = "hidden";
+  lbClose.focus({ preventScroll: true });
+}
+function lbHide(){
+  lb.hidden = true;
+  lbImg.removeAttribute("src");
+  document.body.style.overflow = "";
+}
+
+document.addEventListener("click", e => {
+  const trigger = e.target.closest("[data-lightbox]");
+  if(trigger){
+    e.preventDefault();
+    lbOpen(trigger.dataset.lightbox, trigger.dataset.caption || "");
+  }
+});
+lbClose.addEventListener("click", lbHide);
+lbZoomIn.addEventListener("click", () => lbSetScale(lbState.scale * 1.4));
+lbZoomOut.addEventListener("click", () => lbSetScale(lbState.scale / 1.4));
+document.addEventListener("keydown", e => {
+  if(lb.hidden) return;
+  if(e.key === "Escape"){ lbHide(); return; }
+  if(e.key === "+" || e.key === "="){ lbSetScale(lbState.scale * 1.3); }
+  if(e.key === "-"){ lbSetScale(lbState.scale / 1.3); }
+  if(e.key === "0"){ lbSetScale(1); }
+});
+
+/* 포인터(터치·마우스) 공통 처리 */
+function dist(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); }
+function mid(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
+
+lbStage.addEventListener("pointerdown", e => {
+  if(lb.hidden) return;
+  try{ lbStage.setPointerCapture(e.pointerId); }catch(err){}
+  lbState.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  lbState.moved = false;
+  lbState.downX = e.clientX; lbState.downY = e.clientY;
+  if(lbState.pointers.size === 2){
+    const pts = Array.from(lbState.pointers.values());
+    lbState.pinching = true;
+    lbState.startDist = dist(pts[0], pts[1]) || 1;
+    lbState.startScale = lbState.scale;
+    lbState.startTx = lbState.tx; lbState.startTy = lbState.ty;
+    const m = mid(pts[0], pts[1]);
+    lbState.startMidX = m.x; lbState.startMidY = m.y;
+    lbStage.classList.add("pinching");
+  } else if(lbState.pointers.size === 1){
+    lbState.startTx = lbState.tx; lbState.startTy = lbState.ty;
+    lbState.startX = e.clientX; lbState.startY = e.clientY;
+    if(lbState.scale > 1.01) lbStage.classList.add("dragging");
+  }
+});
+
+lbStage.addEventListener("pointermove", e => {
+  if(lb.hidden || !lbState.pointers.has(e.pointerId)) return;
+  lbState.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if(Math.abs(e.clientX - lbState.downX) + Math.abs(e.clientY - lbState.downY) > 6) lbState.moved = true;
+
+  if(lbState.pointers.size === 2 && lbState.pinching){
+    const pts = Array.from(lbState.pointers.values());
+    const d = dist(pts[0], pts[1]);
+    const next = Math.min(MAX_SCALE, Math.max(MIN_SCALE, lbState.startScale * (d / lbState.startDist)));
+    const m = mid(pts[0], pts[1]);
+    lbState.scale = next;
+    lbState.tx = lbState.startTx + (m.x - lbState.startMidX);
+    lbState.ty = lbState.startTy + (m.y - lbState.startMidY);
+    lbApply();
+  } else if(lbState.pointers.size === 1 && lbState.scale > 1.01){
+    lbState.tx = lbState.startTx + (e.clientX - lbState.startX);
+    lbState.ty = lbState.startTy + (e.clientY - lbState.startY);
+    lbApply();
+  }
+});
+
+function endPointer(e){
+  if(!lbState.pointers.has(e.pointerId)) return;
+  lbState.pointers.delete(e.pointerId);
+  if(lbState.pointers.size < 2){ lbState.pinching = false; lbStage.classList.remove("pinching"); }
+  if(lbState.pointers.size === 1){
+    const p = Array.from(lbState.pointers.values())[0];
+    lbState.startTx = lbState.tx; lbState.startTy = lbState.ty;
+    lbState.startX = p.x; lbState.startY = p.y;
+  }
+  if(lbState.pointers.size === 0){
+    lbStage.classList.remove("dragging");
+    if(!lbState.moved && e.type === "pointerup"){
+      if(e.target === lbStage){ lbHide(); return; } // 이미지 바깥(배경) 탭 → 닫기
+      const now = Date.now();
+      if(e.target === lbImg && now - lbState.lastTap < 320){
+        lbSetScale(lbState.scale > 1.01 ? 1 : 2.6); // 더블탭 확대/원복
+        lbState.lastTap = 0;
+      } else {
+        lbState.lastTap = now;
+      }
+    }
+  }
+}
+lbStage.addEventListener("pointerup", endPointer);
+lbStage.addEventListener("pointercancel", endPointer);
+
+/* 휠 줌 (데스크톱) */
+lbStage.addEventListener("wheel", e => {
+  if(lb.hidden) return;
+  e.preventDefault();
+  const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+  lbState.scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, lbState.scale * factor));
+  if(lbState.scale <= 1.01){ lbState.scale = 1; lbState.tx = 0; lbState.ty = 0; }
+  lbApply();
+}, { passive: false });
+
+/* 더블클릭 (데스크톱) */
+lbStage.addEventListener("dblclick", e => {
+  e.preventDefault();
+  lbSetScale(lbState.scale > 1.01 ? 1 : 2.6);
+});
+
+/* ============================================================
+   [6] 초기화
+   ============================================================ */
+renderContacts();
+applyFilter();
+</script>
+</body>
+</html>
