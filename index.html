@@ -318,6 +318,46 @@ details.notice[open] .notice-caret{transform:rotate(180deg)}
 .checklist li{display:flex;gap:7px;font-size:13.5px;color:#31465b}
 .checklist li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--orange);margin-top:7px}
 
+/* ---------- 출입구별 흡연구역 안내도 (1~10번) ---------- */
+.es-card{margin-top:14px;padding:0;overflow:hidden}
+.es-head{padding:16px 16px 0}
+.es-head h3{margin:0 0 8px;font-size:17px;letter-spacing:-.01em;line-height:1.35}
+.es-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.es-desc{margin:0 0 2px;font-size:13.5px;color:#3d5065;line-height:1.6}
+.es-picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:13px 16px 13px}
+@media (min-width:640px){.es-picker{grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}}
+.es-picker button{
+  height:46px;border-radius:12px;border:1.5px solid #ccd7e3;background:#fff;color:var(--navy-2);
+  font-weight:800;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;gap:1px;
+  font-variant-numeric:tabular-nums;
+}
+.es-picker button small{font-size:10px;font-weight:700;color:var(--muted);line-height:1.1}
+.es-picker button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 4px 10px rgba(15,39,68,.25)}
+.es-picker button[aria-pressed="true"] small{color:#c4d5e8}
+.es-picker button:focus-visible{outline:3px solid var(--green);outline-offset:1px}
+.es-viewer{border-top:1px solid var(--line);background:#fff}
+.es-bar{display:flex;align-items:center;gap:8px;padding:10px 16px;flex-wrap:wrap}
+.es-vtitle{font-weight:800;font-size:15px;flex:1;min-width:0}
+.es-vsub{font-size:12.5px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.es-stage{position:relative;background:#e9eef3;line-height:0}
+.es-open{position:relative;display:block;width:100%;padding:0;border:0;background:#e9eef3;overflow:hidden;line-height:0}
+.es-open img{width:100%;height:auto;max-height:74vh;object-fit:contain}
+.es-open .es-zoom-hint{
+  position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;
+  background:rgba(15,39,68,.85);color:#fff;font-size:12.5px;font-weight:700;line-height:1;
+  padding:8px 11px;border-radius:999px;pointer-events:none;
+}
+.es-open .es-zoom-hint svg{width:14px;height:14px}
+.es-open:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
+.es-cap{padding:11px 16px;font-size:13.5px;color:#33475c;background:#fff;line-height:1.55}
+.es-nav{display:flex;gap:8px;padding:0 16px 15px}
+.es-nav button{
+  flex:1;min-height:42px;border-radius:11px;border:1px solid #c6d2e0;background:#fff;color:var(--navy-2);
+  font-weight:700;font-size:13.5px;
+}
+.es-nav button:disabled{opacity:.4;cursor:not-allowed}
+.es-nav button:active:not(:disabled){background:#eef2f6}
+
 /* ---------- 비상·현장 연락망 (표) ---------- */
 .contact-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px 0}
 .contact-toolbar .hint{font-size:12.5px;color:var(--muted);flex:1;min-width:180px}
@@ -426,6 +466,17 @@ details.notice[open] .notice-caret{transform:rotate(180deg)}
   flex:none;text-align:center;font-size:11.5px;color:#93a8bf;padding:6px 10px 10px;
   padding-bottom:max(10px,env(safe-area-inset-bottom));
 }
+.lb-nav{
+  position:absolute;top:50%;transform:translateY(-50%);width:42px;height:56px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.24);background:rgba(9,21,38,.66);color:#fff;
+  font-size:24px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;
+  z-index:3;
+}
+.lb-nav.prev{left:8px}
+.lb-nav.next{right:8px}
+.lb-nav[hidden]{display:none}
+.lb-nav:active{background:rgba(9,21,38,.9)}
+.lb-nav:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 
 /* ---------- 토스트 ---------- */
 #toast{
@@ -657,6 +708,39 @@ details.notice[open] .notice-caret{transform:rotate(180deg)}
         </figcaption>
       </figure>
     </div>
+
+    <!-- 출입구별 흡연구역 안내도 (1~10번) -->
+    <div class="card es-card searchable" id="entranceSmoke" data-search="출입구별 흡연구역 안내도 출입구 1번 2번 3번 4번 5번 6번 7번 8번 9번 10번 출입구별 현 위치 빨간 표시 지정 흡연구역 8곳 초록 표시 확대 라이트박스 이전 다음 도면 왼쪽 오른쪽 위쪽 아래쪽 안내표 10장">
+      <div class="es-head">
+        <h3>출입구별 흡연구역 안내도 (1~10번)</h3>
+        <div class="es-chips">
+          <span class="chip blue">출입구 1~10번</span>
+          <span class="chip green">지정 흡연구역 8곳</span>
+          <span class="chip red">현 위치 = 빨간 표시</span>
+        </div>
+        <p class="es-desc">계신 <strong>출입구 번호</strong>를 누르면 그 출입구 기준 <strong style="color:#c23227">현 위치(빨간 표시)</strong>와 <strong style="color:#0f7a37">흡연 8곳(초록 표시)</strong>이 표시된 안내도로 바뀝니다. 안내도를 탭하면 전체 화면으로 확대되며, 확대 화면에서 좌우 버튼·방향키(또는 좌우로 밀기)로 <strong>1~10번</strong>을 이어서 넘겨 볼 수 있습니다.</p>
+      </div>
+
+      <div class="es-picker" id="smokePicker" role="group" aria-label="출입구 번호 선택 (1~10번)"><!-- 1~10번 버튼은 스크립트로 생성 --></div>
+
+      <div class="es-viewer">
+        <div class="es-bar">
+          <span class="es-vtitle" id="smokeTitle">출입구 1번 · 흡연구역 안내도</span>
+          <span class="es-vsub" id="smokeSub">도면 왼쪽 중앙 · 1 / 10</span>
+        </div>
+        <div class="es-stage">
+          <button class="es-open" type="button" id="smokeOpen" aria-label="출입구 1번 흡연구역 안내도 크게 보기">
+            <img id="smokeImg" src="assets/smoking/entrance_01.jpg" alt="출입구 1번 흡연구역 안내도 — 현 위치(빨간 표시)와 지정 흡연구역 8곳(초록 표시)" width="1800" height="1273" loading="lazy">
+            <span class="es-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6" stroke-linecap="round"/></svg>탭하여 확대</span>
+          </button>
+        </div>
+        <div class="es-cap" id="smokeCap"><strong style="color:#c23227">빨간 ‘현 위치’</strong> = 출입구 1번 위치(도면 왼쪽 중앙) · <strong style="color:#0f7a37">초록색 ‘흡연’</strong> 8곳 = 지정 흡연 구역. 지정 구역 외 및 차량 내부 흡연은 금지입니다.</div>
+        <div class="es-nav">
+          <button type="button" id="smokePrev">← 이전 출입구</button>
+          <button type="button" id="smokeNext">다음 출입구 →</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ========================= 4. 비상·현장 연락망 ========================= -->
@@ -730,8 +814,10 @@ details.notice[open] .notice-caret{transform:rotate(180deg)}
   </div>
   <div class="lb-stage" id="lbStage">
     <img id="lbImg" alt="">
+    <button class="lb-nav prev" type="button" id="lbPrev" aria-label="이전 이미지" hidden>‹</button>
+    <button class="lb-nav next" type="button" id="lbNext" aria-label="다음 이미지" hidden>›</button>
   </div>
-  <div class="lb-help">두 손가락으로 확대·이동 · 더블탭 확대 · ESC 또는 바깥을 탭하면 닫힙니다</div>
+  <div class="lb-help">두 손가락으로 확대·이동 · 더블탭 확대 · <span id="lbHelpNav" hidden>좌우 버튼·방향키로 이동 · </span>ESC 또는 바깥을 탭하면 닫힙니다</div>
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1029,6 +1115,14 @@ const lbCaption = document.getElementById("lbCaption");
 const lbZoomIn = document.getElementById("lbZoomIn");
 const lbZoomOut = document.getElementById("lbZoomOut");
 const lbClose = document.getElementById("lbClose");
+const lbPrev = document.getElementById("lbPrev");
+const lbNext = document.getElementById("lbNext");
+const lbHelpNav = document.getElementById("lbHelpNav");
+
+/* 갤러리(여러 장 좌우 넘기기) 상태 — 단일 이미지는 lbItems = null */
+let lbItems = null;
+let lbIndex = 0;
+let lbOnIndex = null;
 
 const lbState = { scale: 1, tx: 0, ty: 0, pointers: new Map(), pinching: false, startDist: 0, startScale: 1, startTx: 0, startTy: 0, startMidX: 0, startMidY: 0, startX: 0, startY: 0, downX: 0, downY: 0, moved: false, lastTap: 0 };
 
@@ -1055,18 +1149,62 @@ function lbSetScale(next){
   lbState.scale = next;
   lbApply();
 }
+function lbResetView(){
+  lbState.scale = 1; lbState.tx = 0; lbState.ty = 0; lbState.pointers.clear(); lbState.pinching = false;
+  lbImg.style.transform = "";
+  lbStage.classList.remove("zoomed", "dragging", "pinching");
+}
+function lbSetGalleryMode(on){
+  lbPrev.hidden = !on;
+  lbNext.hidden = !on;
+  if(lbHelpNav) lbHelpNav.hidden = !on;
+}
+function lbPreload(i){
+  if(!lbItems || !lbItems.length) return;
+  const it = lbItems[(i + lbItems.length) % lbItems.length];
+  if(it && it.src){ const im = new Image(); im.src = it.src; }
+}
+/* 갤러리의 i번째 이미지 표시 (음수·초과는 순환) */
+function lbShowItem(i){
+  if(!lbItems || !lbItems.length) return;
+  lbIndex = (i + lbItems.length) % lbItems.length;
+  const it = lbItems[lbIndex];
+  lbImg.src = it.src;
+  lbImg.alt = it.caption || "";
+  lbCaption.textContent = (lbIndex + 1) + " / " + lbItems.length + " · " + (it.caption || "");
+  lbResetView();
+  if(lbItems.length > 1){ lbPreload(lbIndex + 1); lbPreload(lbIndex - 1); }
+  if(lbOnIndex) lbOnIndex(lbIndex);
+}
+function lbStep(d){
+  if(!lbItems || lbItems.length < 2) return;
+  lbShowItem(lbIndex + d);
+}
 function lbOpen(src, caption){
+  lbItems = null; lbIndex = 0; lbOnIndex = null;
+  lbSetGalleryMode(false);
   lbImg.src = src;
   lbImg.alt = caption || "";
   lbCaption.textContent = caption || "";
-  lbState.scale = 1; lbState.tx = 0; lbState.ty = 0; lbState.pointers.clear(); lbState.pinching = false;
-  lbImg.style.transform = "";
+  lbResetView();
+  lb.hidden = false;
+  document.body.style.overflow = "hidden";
+  lbClose.focus({ preventScroll: true });
+}
+/* 여러 장 갤러리 열기 — onIndex(i)로 장이 바뀜을 알려 줌 */
+function lbOpenGallery(list, startIndex, onIndex){
+  if(!list || !list.length) return;
+  lbItems = list; lbOnIndex = onIndex || null;
+  lbSetGalleryMode(true);
+  lbShowItem(startIndex || 0);
   lb.hidden = false;
   document.body.style.overflow = "hidden";
   lbClose.focus({ preventScroll: true });
 }
 function lbHide(){
   lb.hidden = true;
+  lbItems = null; lbIndex = 0; lbOnIndex = null;
+  lbSetGalleryMode(false);
   lbImg.removeAttribute("src");
   document.body.style.overflow = "";
 }
@@ -1079,11 +1217,15 @@ document.addEventListener("click", e => {
   }
 });
 lbClose.addEventListener("click", lbHide);
+lbPrev.addEventListener("click", e => { e.stopPropagation(); lbStep(-1); });
+lbNext.addEventListener("click", e => { e.stopPropagation(); lbStep(1); });
 lbZoomIn.addEventListener("click", () => lbSetScale(lbState.scale * 1.4));
 lbZoomOut.addEventListener("click", () => lbSetScale(lbState.scale / 1.4));
 document.addEventListener("keydown", e => {
   if(lb.hidden) return;
   if(e.key === "Escape"){ lbHide(); return; }
+  if(e.key === "ArrowLeft" && lbItems){ e.preventDefault(); lbStep(-1); return; }
+  if(e.key === "ArrowRight" && lbItems){ e.preventDefault(); lbStep(1); return; }
   if(e.key === "+" || e.key === "="){ lbSetScale(lbState.scale * 1.3); }
   if(e.key === "-"){ lbSetScale(lbState.scale / 1.3); }
   if(e.key === "0"){ lbSetScale(1); }
@@ -1095,6 +1237,8 @@ function mid(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
 
 lbStage.addEventListener("pointerdown", e => {
   if(lb.hidden) return;
+  // 좌우 이동 버튼은 라이트박스 탭(배경 닫기·캡처)으로 처리하지 않음
+  if(e.target && e.target.closest && e.target.closest(".lb-nav")) return;
   try{ lbStage.setPointerCapture(e.pointerId); }catch(err){}
   lbState.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   lbState.moved = false;
@@ -1147,10 +1291,18 @@ function endPointer(e){
   }
   if(lbState.pointers.size === 0){
     lbStage.classList.remove("dragging");
+    if(lbState.moved && e.type === "pointerup" && lbItems && lbState.scale <= 1.01){
+      /* 확대 전 상태에서 좌우로 밀면 이전/다음 안내도로 이동 (스와이프) */
+      const sdx = e.clientX - lbState.downX, sdy = e.clientY - lbState.downY;
+      if(Math.abs(sdx) > 48 && Math.abs(sdx) > Math.abs(sdy) * 1.4){ lbStep(sdx < 0 ? 1 : -1); return; }
+    }
     if(!lbState.moved && e.type === "pointerup"){
-      if(e.target === lbStage){ lbHide(); return; } // 이미지 바깥(배경) 탭 → 닫기
+      /* 이미지 바깥(여백) 탭 → 닫기 · 이미지 자체를 탭하면 닫지 않고 더블탭 확대/원복 */
+      const ir = lbImg.getBoundingClientRect();
+      const onImage = ir.width > 0 && e.clientX >= ir.left && e.clientX <= ir.right && e.clientY >= ir.top && e.clientY <= ir.bottom;
+      if(!onImage){ lbHide(); return; }
       const now = Date.now();
-      if(e.target === lbImg && now - lbState.lastTap < 320){
+      if(now - lbState.lastTap < 320){
         lbSetScale(lbState.scale > 1.01 ? 1 : 2.6); // 더블탭 확대/원복
         lbState.lastTap = 0;
       } else {
@@ -1179,7 +1331,79 @@ lbStage.addEventListener("dblclick", e => {
 });
 
 /* ============================================================
-   [6] 초기화
+   [6] 출입구별 흡연구역 안내도 (1~10번) — 번호 선택 + 라이트박스 좌우 넘기기
+   이미지: assets/smoking/entrance_01.jpg ~ entrance_10.jpg (흡연장 전용 안내와 동일)
+   pos  : 동·서·남·북 대신 도면 화면 기준 위치 설명
+   ============================================================ */
+const SMOKE_ENTRANCES = [
+  { no: 1,  pos: "도면 왼쪽 중앙",    img: "assets/smoking/entrance_01.jpg" },
+  { no: 2,  pos: "도면 왼쪽 위쪽",    img: "assets/smoking/entrance_02.jpg" },
+  { no: 3,  pos: "도면 왼쪽 아래쪽",  img: "assets/smoking/entrance_03.jpg" },
+  { no: 4,  pos: "도면 아래쪽 왼편",  img: "assets/smoking/entrance_04.jpg" },
+  { no: 5,  pos: "도면 아래쪽 오른편", img: "assets/smoking/entrance_05.jpg" },
+  { no: 6,  pos: "도면 오른쪽 아래쪽", img: "assets/smoking/entrance_06.jpg" },
+  { no: 7,  pos: "도면 오른쪽 중앙",  img: "assets/smoking/entrance_07.jpg" },
+  { no: 8,  pos: "도면 위쪽 오른편",  img: "assets/smoking/entrance_08.jpg" },
+  { no: 9,  pos: "도면 위쪽 중앙",    img: "assets/smoking/entrance_09.jpg" },
+  { no: 10, pos: "도면 위쪽 왼편",    img: "assets/smoking/entrance_10.jpg" }
+];
+const SMOKE_GALLERY = SMOKE_ENTRANCES.map(e => ({
+  src: e.img,
+  caption: "출입구 " + e.no + " · " + e.pos + " (현 위치 표시)"
+}));
+
+const smokePicker = document.getElementById("smokePicker");
+const smokeImg = document.getElementById("smokeImg");
+const smokeTitle = document.getElementById("smokeTitle");
+const smokeSub = document.getElementById("smokeSub");
+const smokeCap = document.getElementById("smokeCap");
+const smokeOpen = document.getElementById("smokeOpen");
+const smokePrev = document.getElementById("smokePrev");
+const smokeNext = document.getElementById("smokeNext");
+let smokeCurrent = 1;
+
+/* 1~10번 선택 버튼 생성 */
+SMOKE_ENTRANCES.forEach(e => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.dataset.no = String(e.no);
+  b.setAttribute("aria-pressed", "false");
+  b.setAttribute("aria-label", "출입구 " + e.no + "번 흡연구역 안내도 보기");
+  b.innerHTML = e.no + "<small>" + (e.no === 1 ? "출입구" : "&nbsp;") + "</small>";
+  smokePicker.appendChild(b);
+});
+
+function smokeRender(n){
+  smokeCurrent = Math.max(1, Math.min(SMOKE_ENTRANCES.length, n));
+  const e = SMOKE_ENTRANCES[smokeCurrent - 1];
+  smokeImg.src = e.img;
+  smokeImg.alt = "출입구 " + e.no + "번 흡연구역 안내도 — 현 위치(빨간 표시)와 지정 흡연구역 8곳(초록 표시)";
+  smokeTitle.textContent = "출입구 " + e.no + "번 · 흡연구역 안내도";
+  smokeSub.textContent = e.pos + " · " + e.no + " / 10";
+  smokeCap.innerHTML = "<strong style='color:#c23227'>빨간 ‘현 위치’</strong> = 출입구 " + e.no + "번 위치(" + e.pos + ") · <strong style='color:#0f7a37'>초록색 ‘흡연’</strong> 8곳 = 지정 흡연 구역. 지정 구역 외 및 차량 내부 흡연은 금지입니다.";
+  smokeOpen.setAttribute("aria-label", "출입구 " + e.no + "번 흡연구역 안내도 크게 보기");
+  Array.prototype.forEach.call(smokePicker.children, b => {
+    b.setAttribute("aria-pressed", b.dataset.no === String(smokeCurrent) ? "true" : "false");
+  });
+  smokePrev.disabled = smokeCurrent === 1;
+  smokeNext.disabled = smokeCurrent === SMOKE_ENTRANCES.length;
+}
+
+smokePicker.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if(!b) return;
+  smokeRender(parseInt(b.dataset.no, 10));
+});
+smokePrev.addEventListener("click", () => smokeRender(smokeCurrent - 1));
+smokeNext.addEventListener("click", () => smokeRender(smokeCurrent + 1));
+smokeOpen.addEventListener("click", () => {
+  /* 확대 화면에서 1~10번을 넘기면 아래 미리보기도 같이 바뀜 */
+  lbOpenGallery(SMOKE_GALLERY, smokeCurrent - 1, i => smokeRender(i + 1));
+});
+smokeRender(1);
+
+/* ============================================================
+   [7] 초기화
    ============================================================ */
 renderContacts();
 applyFilter();
