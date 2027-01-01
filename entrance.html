@@ -6,10 +6,37 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="theme-color" content="#0f2744">
-<meta name="description" content="이천1물류센터 작업장 출입구 안내도 — 출입구 1~10번 위치, 1층 적재안내도, 출입문 충돌 주의 안전수칙">
+<meta name="description" content="이천1물류센터 작업장 출입구 안내도 — 출입구 1~10번 위치, 출입문 충돌 주의·문 살짝 여닫기, 동절기 미끄럼 주의, 1층 적재안내도">
 <title>작업장 출입구 안내도 · 이천1물류센터</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2744'/%3E%3Crect x='12' y='18' width='40' height='28' rx='4' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M12 30h40' stroke='%2315a04a' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/subpage.css">
+<style>
+/* 출입구 안내도 전용 추가 스타일 */
+.danger-box.cool{background:#e9f2fb;border-color:#a9c8e8;border-left-color:#1f5fa8}
+.danger-box.cool .big{color:#173f6e}
+.danger-box.cool .sub{color:#1f5fa8}
+.danger-box.cool .note{color:#4a6480}
+.safety-card{border-top:5px solid var(--red);padding-top:14px}
+.safety-card.cool{border-top-color:#1f5fa8}
+.safety-card h3{font-size:16.5px;margin:0 0 2px}
+.entrance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:720px){.entrance-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.entrance-grid .e{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px;box-shadow:var(--shadow)}
+.entrance-grid .e .n{flex:none;width:32px;height:32px;border-radius:50%;background:#e85d10;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(15,39,68,.28);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;line-height:1}
+.entrance-grid .e .p{font-size:12.8px;font-weight:700;color:#33475c;line-height:1.3}
+details.ref-map{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:0;overflow:hidden}
+details.ref-map > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:14px 16px;font-weight:800;font-size:15px;color:var(--navy)}
+details.ref-map > summary::-webkit-details-marker{display:none}
+details.ref-map > summary::after{content:"▾";margin-left:auto;color:var(--navy-2);font-size:15px;transition:transform .15s}
+details.ref-map[open] > summary::after{transform:rotate(180deg)}
+details.ref-map > summary small{font-weight:600;font-size:12px;color:var(--muted)}
+details.ref-map .ref-body{padding:0 12px 12px}
+details.ref-map .viewer{box-shadow:none}
+/* 좁은 화면에서도 목록 문장이 단어별로 벌어지지 않도록 일반 블록 흐름으로 표시 */
+.rules li{display:block;position:relative;padding-left:16px}
+.rules li::before{position:absolute;left:0;top:0;margin-top:8px}
+.safety-card h3 svg{width:19px;height:19px;vertical-align:-3px;margin-right:4px}
+</style>
 </head>
 <body>
 
@@ -24,112 +51,108 @@
 <main>
   <section class="page-lead">
     <h1>센터 작업장 출입구 안내도 — 출입구 1~10번</h1>
-    <p>건물 둘레 <strong>10개 출입구</strong>의 위치와 <strong>1층 적재안내도</strong>(92번 도크·73번 도크·로비)를 한곳에서 확인하세요. 출입구 번호를 누르면 해당 위치에 <strong style="color:#c23227">빨간 ‘현 위치’</strong>가 표시된 안내도로 바뀌며, 탭하면 크게 확대됩니다.</p>
+    <p>건물 둘레 <strong>10개 출입구(1~10번)</strong>의 위치를 한 장의 안내도에 번호 배지로 표시했습니다. 지도를 누르면 크게 확대되며, 바로 아래에서 <strong>출입문 충돌 주의</strong>와 <strong>동절기 미끄럼 주의</strong> 안내를 함께 확인할 수 있습니다.</p>
     <div style="display:flex;flex-wrap:wrap;gap:6px">
       <span class="chip blue">출입구 1~10번</span>
-      <span class="chip orange">출입문 충돌 주의</span>
+      <span class="chip red">출입구 충돌 주의 · 문 살짝 여닫기</span>
+      <span class="chip orange">동절기 미끄럼 주의</span>
       <span class="chip green">탭하면 확대</span>
     </div>
   </section>
 
-  <!-- 1) 도면 뷰어 -->
+  <!-- 1) 출입구 1~10번 안내도 (메인 지도) -->
   <section class="block" id="viewer">
-    <h2><span class="step">1</span>도면 크게 보기</h2>
-    <p class="desc">‘전체 도면’은 1층 적재안내도입니다. 1~10번 버튼을 누르면 출입구별 위치 안내도로 전환됩니다.</p>
-
-    <div class="picker" id="picker" role="group" aria-label="도면 선택">
-      <button type="button" class="all" data-idx="0" aria-pressed="true">전체 도면<small>1층 적재안내도</small></button>
-    </div>
+    <h2><span class="step">1</span>작업장 출입구 안내도 (출입구 1~10번)</h2>
+    <p class="desc">주황색 번호 배지 <strong>1~10</strong>이 작업장 출입구 위치입니다. 이미지를 탭하면 크게 확대됩니다.</p>
 
     <div class="viewer">
       <div class="viewer-bar">
-        <span class="v-title" id="vTitle">전체 도면 — 1층 적재안내도</span>
-        <span class="v-sub" id="vSub">92번 도크 · 73번 도크 · 로비</span>
+        <span class="v-title" id="vTitle">작업장 출입구 안내도 — 출입구 1~10번</span>
+        <span class="v-sub" id="vSub">번호 배지 1~10 = 출입구 위치</span>
       </div>
       <div class="viewer-stage">
-        <img id="vImg" src="assets/floor1_map.webp" alt="이천1물류 1층 적재안내도" width="1920" height="1081">
-        <button type="button" id="vOpen" aria-label="현재 도면 크게 보기"></button>
+        <img id="vImg" src="assets/entrance_10_map.webp" alt="이천1물류센터 작업장 출입구 안내도: 건물 둘레 10개 출입구를 주황색 번호 배지 1~10으로 표시한 위성 지도" width="1920" height="1669">
+        <button type="button" id="vOpen" aria-label="작업장 출입구 안내도 크게 보기"></button>
         <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6" stroke-linecap="round"/></svg>탭하여 확대</span>
       </div>
-      <div class="viewer-cap" id="vCap">🔴 <strong>붉은 점</strong> = 롤테이너 적재 위치 · <strong>92번 도크</strong>(냉장·실온) · <strong>73번 도크</strong>(냉동·냉동분류장) · 로비 · 진행방향 표시.</div>
-      <div class="viewer-nav">
-        <button type="button" id="vPrev">← 이전</button>
-        <button type="button" id="vNext">다음 →</button>
-      </div>
+      <div class="viewer-cap">🟠 <strong>번호 배지 1~10</strong> = 작업장 출입구 위치 · 각 번호의 위치 설명은 아래 <strong>출입구 위치 요약</strong>에서 확인하세요.</div>
     </div>
   </section>
 
-  <!-- 2) 출입구 목록 요약 -->
-  <section class="block" id="list">
-    <h2><span class="step">2</span>출입구 목록 요약 (1~10번)</h2>
-    <p class="desc">위치 설명은 각 출입구 안내표의 빨간 ‘현 위치’ 표시를 건물 둘레 기준으로 정리한 것입니다. ‘안내도 보기’를 누르면 위 도면이 해당 출입구로 전환됩니다.</p>
-    <div class="table-wrap">
-      <table class="simple-table" id="entranceTable">
-        <thead>
-          <tr>
-            <th scope="col">출입구</th>
-            <th scope="col">위치 (건물 둘레)</th>
-            <th scope="col">안내도</th>
-            <th scope="col">흡연구역 안내</th>
-          </tr>
-        </thead>
-        <tbody id="entranceBody"><!-- 스크립트로 생성 --></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 3) 출입문 충돌 주의 -->
-  <section class="block" id="door-safety">
-    <h2><span class="step">3</span>출입문 충돌 주의 — 핵심 안전 수칙</h2>
+  <!-- 2) 출입구 안전 안내 (지도 바로 아래) -->
+  <section class="block" id="safety">
+    <h2><span class="step">2</span>출입구 안전 안내 — 꼭 확인하세요</h2>
     <div class="two-col">
-      <div class="card">
-        <div class="danger-box" style="margin-top:0">
-          <p class="big">“문 너머에 작업자가 이동 중일 수 있습니다.”</p>
-          <p class="sub">조심히 열어 주시기 바랍니다.</p>
+      <div class="card safety-card">
+        <h3><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#d92d20" stroke-width="2.1" aria-hidden="true"><path d="M4 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><circle cx="12" cy="12" r="1.2" fill="#d92d20"/></svg>출입구 문 충돌 주의 · 문 살짝 여닫기</h3>
+        <div class="danger-box" style="margin-top:8px">
+          <p class="big">문을 여닫을 때 반대편 출입자와 충돌에 주의하세요.</p>
+          <p class="sub">문은 살짝 여닫아 주세요.</p>
         </div>
-        <div class="danger-box">
-          <p class="big">“문이 열리면 충돌할 수 있습니다.”</p>
-          <p class="sub">보행 시 주의해 주시기 바랍니다.</p>
-          <p class="note">출입문 옆 안전 경고문(POP)이 부착되어 있습니다. 문을 열기 전에 안쪽 상황을 확인하고 천천히 열어 주세요.</p>
-        </div>
-      </div>
-      <div class="card">
-        <h3>출입구 통행 시 이것만은 지켜 주세요</h3>
         <ul class="rules warn">
-          <li>문을 열기 전 <strong>안쪽에 작업자·장비가 있는지 확인</strong>합니다.</li>
-          <li>문을 열 때는 <strong>천천히</strong>, 문 너머로 지나가는 사람이 없는지 살핍니다.</li>
-          <li>문이 열린 직후 <strong>뛰어 들어가지 않습니다.</strong> (보행 시 주의)</li>
-          <li>지게차·전동파렛트트럭(EPT) 운행 중에는 출입구 앞을 비워 둡니다.</li>
+          <li>문을 열거나 닫을 때 <strong>반대편 출입자가 있는지 먼저 확인</strong>합니다.</li>
+          <li>문은 <strong>살짝 여닫아</strong> 반대편 출입자와 부딪히지 않도록 합니다.</li>
+          <li>문 너머로 지나가는 작업자·장비가 없는지 살핀 뒤 통과합니다.</li>
+          <li>문이 열린 직후 <strong>뛰어 들어가지 않습니다.</strong></li>
         </ul>
-        <div class="warn-strip">지게차·좌식 지게차·전동파렛트트럭은 <strong>안전모·안전화 착용 후</strong> 운행합니다. (안전수칙 포스터 3항목)</div>
+      </div>
+
+      <div class="card safety-card cool">
+        <h3><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#1f5fa8" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M12 6l2.4-2M12 6 9.6 4M12 18l2.4 2M12 18l-2.4 2M6.8 8.2l-2.9-.6M6.8 8.2l-.6-2.9M17.2 15.8l2.9.6M17.2 15.8l.6 2.9M17.2 8.2l2.9-.6M17.2 8.2l.6-2.9M6.8 15.8l-2.9.6M6.8 15.8l-.6 2.9"/></svg>동절기 미끄럼 주의</h3>
+        <div class="danger-box cool" style="margin-top:8px">
+          <p class="big">동절기 출입구 주변 결빙·눈·물기로 미끄럼 사고에 주의하세요.</p>
+          <p class="sub">보행 시 서행해 주세요.</p>
+        </div>
+        <ul class="rules warn">
+          <li>출입구 주변 <strong>결빙·눈·물기</strong> 구간은 미끄럼 사고 위험이 큽니다.</li>
+          <li><strong>보행 시 서행</strong>하고, 급한 걸음·뛰기는 삼갑니다.</li>
+          <li>손잡이·난간이 있으면 잡고 이동합니다.</li>
+          <li>미끄럼 위험 구간을 발견하면 담당자에게 알립니다.</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- 4) 1층 적재 위치 -->
-  <section class="block" id="dock">
-    <h2><span class="step">4</span>1층 적재 위치 (도크 안내)</h2>
-    <div class="two-col">
-      <div class="card" style="border-top:5px solid #0f8fb8">
-        <h3>92번 도크 — 냉장·실온</h3>
-        <p>92번 도크 앞 <strong>붉은 구역</strong>의 롤테이너에 냉장·실온 상품을 적재합니다.</p>
-      </div>
-      <div class="card" style="border-top:5px solid #3b5bb5">
-        <h3>73번 도크 — 냉동(냉동분류장)</h3>
-        <p>73번 도크 앞 <strong>붉은 구역(냉동분류장)</strong>의 롤테이너에 냉동 상품을 적재합니다.</p>
-      </div>
+  <!-- 3) 출입구 위치 요약 -->
+  <section class="block" id="list">
+    <h2><span class="step">3</span>출입구 위치 요약 (1~10번)</h2>
+    <p class="desc">번호 배지 위치를 건물 둘레 기준으로 정리했습니다.</p>
+    <div class="entrance-grid">
+      <div class="e"><span class="n">1</span><span class="p">서측(왼쪽) 중앙</span></div>
+      <div class="e"><span class="n">2</span><span class="p">서측(왼쪽) 위쪽</span></div>
+      <div class="e"><span class="n">3</span><span class="p">서측(왼쪽) 아래쪽</span></div>
+      <div class="e"><span class="n">4</span><span class="p">남측(아래쪽) 왼편</span></div>
+      <div class="e"><span class="n">5</span><span class="p">남측(아래쪽) 오른편</span></div>
+      <div class="e"><span class="n">6</span><span class="p">동측(오른쪽) 아래쪽</span></div>
+      <div class="e"><span class="n">7</span><span class="p">동측(오른쪽) 중앙</span></div>
+      <div class="e"><span class="n">8</span><span class="p">북측(위쪽) 오른편</span></div>
+      <div class="e"><span class="n">9</span><span class="p">북측(위쪽) 중앙</span></div>
+      <div class="e"><span class="n">10</span><span class="p">북측(위쪽) 왼편</span></div>
     </div>
+  </section>
+
+  <!-- 4) 1층 적재안내도 (참고) -->
+  <section class="block" id="floor">
+    <h2><span class="step">4</span>1층 적재안내도 <small style="font-size:12.5px;font-weight:600;color:var(--muted)">(참고)</small></h2>
+    <details class="ref-map">
+      <summary>1층 적재안내도 펼쳐 보기 <small>· 92번 도크 · 73번 도크 · 로비</small></summary>
+      <div class="ref-body">
+        <div class="viewer">
+          <div class="viewer-stage">
+            <img src="assets/floor1_map.webp" alt="이천1물류 1층 적재안내도: 92번 도크(냉장·실온)와 73번 도크(냉동) 위치, 로비, 진행방향 표시" width="1920" height="1081" loading="lazy">
+            <button type="button" id="floorBtn" aria-label="1층 적재안내도 크게 보기"></button>
+            <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6" stroke-linecap="round"/></svg>탭하여 확대</span>
+          </div>
+          <div class="viewer-cap">🔴 <strong>붉은 점</strong> = 롤테이너 적재 위치 · <strong>92번 도크</strong>(냉장·실온) · <strong>73번 도크</strong>(냉동·냉동분류장) · 로비 · 진행방향 표시.</div>
+        </div>
+      </div>
+    </details>
   </section>
 
   <div class="next-links">
-    <a class="next-link" href="smoking.html">
-      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18h16"/><path d="M6 15V6a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v9"/><path d="M18 10c1.5 0 2.5 1 2.5 2.5S20 15 18.5 15H18"/></svg></span>
-      <span><strong>흡연장 전용 안내 →</strong><span>흡연구역 8곳 · 출입구별 현 위치 안내도 · 안내방송</span></span>
-      <span class="arrow" aria-hidden="true">›</span>
-    </a>
     <a class="next-link" href="index.html">
       <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></svg></span>
-      <span><strong>← 메인 공지·안내 포털로</strong><span>공지사항 · 간선 미입고 · 적재·구역 · 안전·흡연구역 · 연락망</span></span>
+      <span><strong>← 메인 공지·안내 포털로</strong><span>공지사항 · 적재·구역 · 안전·흡연구역 · 연락망</span></span>
       <span class="arrow" aria-hidden="true">›</span>
     </a>
   </div>
@@ -162,111 +185,21 @@
 <script src="assets/portal.js"></script>
 <script>
 /* ============================================================
-   출입구 1~10번 데이터
-   · 도면: assets/smoking/entrance_XX.jpg (흡연장 안내표 각 페이지, 빨간 ‘현 위치’ 포함)
-   · 전체 도면: assets/floor1_map.webp (1층 적재안내도)
-   · pos: 각 페이지의 빨간 ‘현 위치’ 표시를 건물 둘레 기준으로 정리
+   확대 보기 갤러리
+   · 0: 작업장 출입구 안내도 (출입구 1~10번, 흡연장 표기 없음)
+   · 1: 1층 적재안내도 (참고)
    ============================================================ */
-var ENTRANCES = [
-  { no: 1,  pos: "서측(왼쪽) 중앙",     img: "assets/smoking/entrance_01.jpg" },
-  { no: 2,  pos: "서측(왼쪽) 위쪽",     img: "assets/smoking/entrance_02.jpg" },
-  { no: 3,  pos: "서측(왼쪽) 아래쪽",   img: "assets/smoking/entrance_03.jpg" },
-  { no: 4,  pos: "남측(아래쪽) 왼편",   img: "assets/smoking/entrance_04.jpg" },
-  { no: 5,  pos: "남측(아래쪽) 오른편", img: "assets/smoking/entrance_05.jpg" },
-  { no: 6,  pos: "동측(오른쪽) 아래쪽", img: "assets/smoking/entrance_06.jpg" },
-  { no: 7,  pos: "동측(오른쪽) 중앙",   img: "assets/smoking/entrance_07.jpg" },
-  { no: 8,  pos: "북측(위쪽) 오른편",   img: "assets/smoking/entrance_08.jpg" },
-  { no: 9,  pos: "북측(위쪽) 중앙",     img: "assets/smoking/entrance_09.jpg" },
-  { no: 10, pos: "북측(위쪽) 왼편",     img: "assets/smoking/entrance_10.jpg" }
+var GALLERY = [
+  { src: "assets/entrance_10_map.webp", caption: "작업장 출입구 안내도 — 출입구 1~10번 (번호 배지 = 출입구 위치)" },
+  { src: "assets/floor1_map.webp", caption: "1층 적재안내도 — 92번 도크(냉장·실온) · 73번 도크(냉동·냉동분류장) · 로비" }
 ];
 
-var FLOOR_ITEM = { src: "assets/floor1_map.webp", caption: "1층 적재안내도 — 92번 도크(냉장·실온) · 73번 도크(냉동) · 로비" };
-var GALLERY = [FLOOR_ITEM].concat(ENTRANCES.map(function(e){
-  return { src: e.img, caption: "출입구 " + e.no + " · " + e.pos + " (현 위치 표시)" };
-}));
-
-var current = 0; // 0 = 전체 도면, 1~10 = 출입구 번호
-
-var picker = document.getElementById("picker");
-var vImg = document.getElementById("vImg");
-var vTitle = document.getElementById("vTitle");
-var vSub = document.getElementById("vSub");
-var vCap = document.getElementById("vCap");
-var tbody = document.getElementById("entranceBody");
-
-/* 선택 버튼 + 목록 표 생성 */
-ENTRANCES.forEach(function(e){
-  var b = document.createElement("button");
-  b.type = "button";
-  b.dataset.idx = String(e.no);
-  b.setAttribute("aria-pressed", "false");
-  b.innerHTML = e.no + "<small>" + (e.no === 1 ? "출입구" : "&nbsp;") + "</small>";
-  picker.appendChild(b);
-
-  var tr = document.createElement("tr");
-  tr.dataset.no = String(e.no);
-  tr.innerHTML = '<td class="no">' + e.no + '번 출입구</td>' +
-    '<td>' + e.pos + '</td>' +
-    '<td><button type="button" class="link-btn" data-view="' + e.no + '">안내도 보기</button></td>' +
-    '<td><a href="smoking.html#e' + e.no + '">전용 안내 →</a></td>';
-  tbody.appendChild(tr);
-});
-
-function render(i, scrollToViewer){
-  current = Math.max(0, Math.min(ENTRANCES.length, i));
-  var item = GALLERY[current];
-  vImg.src = item.src;
-  vImg.alt = item.caption;
-
-  if(current === 0){
-    vTitle.textContent = "전체 도면 — 1층 적재안내도";
-    vSub.textContent = "92번 도크 · 73번 도크 · 로비";
-    vCap.innerHTML = "🔴 <strong>붉은 점</strong> = 롤테이너 적재 위치 · <strong>92번 도크</strong>(냉장·실온) · <strong>73번 도크</strong>(냉동·냉동분류장) · 로비 · 진행방향 표시.";
-  } else {
-    var e = ENTRANCES[current - 1];
-    vTitle.textContent = "출입구 " + e.no + "번 안내도";
-    vSub.textContent = e.pos + " · " + e.no + " / 10";
-    vCap.innerHTML = "<strong style='color:#c23227'>빨간 ‘현 위치’</strong> = 출입구 " + e.no + "번 위치(" + e.pos + ") · <strong style='color:#0f7a37'>초록색 ‘흡연’</strong> 8곳 = 지정 흡연 구역. 출입문은 충돌에 주의해 천천히 열어 주세요.";
-  }
-
-  Array.prototype.forEach.call(picker.children, function(b){
-    b.setAttribute("aria-pressed", b.dataset.idx === String(current) ? "true" : "false");
-  });
-  Array.prototype.forEach.call(tbody.children, function(tr){
-    tr.classList.toggle("is-current", tr.dataset.no === String(current));
-  });
-  document.getElementById("vPrev").disabled = current === 0;
-  document.getElementById("vNext").disabled = current === ENTRANCES.length;
-
-  if(scrollToViewer){
-    document.getElementById("viewer").scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-}
-
-picker.addEventListener("click", function(e){
-  var b = e.target.closest("button");
-  if(!b) return;
-  render(parseInt(b.dataset.idx, 10));
-});
-tbody.addEventListener("click", function(e){
-  var b = e.target.closest("[data-view]");
-  if(!b) return;
-  render(parseInt(b.dataset.view, 10), true);
-});
-document.getElementById("vPrev").addEventListener("click", function(){ render(current - 1); });
-document.getElementById("vNext").addEventListener("click", function(){ render(current + 1); });
 document.getElementById("vOpen").addEventListener("click", function(){
-  Portal.lightbox.open(GALLERY, current);
+  Portal.lightbox.open(GALLERY, 0);
 });
-
-/* 초기 상태 + 주소 해시(#e3) 변경 시 해당 출입구로 전환 */
-function renderFromHash(){
-  var m = /^#e(\d+)$/.exec(location.hash || "");
-  var n = m ? parseInt(m[1], 10) : 0;
-  render(n >= 1 && n <= ENTRANCES.length ? n : 0, false);
-}
-window.addEventListener("hashchange", renderFromHash);
-renderFromHash();
+document.getElementById("floorBtn").addEventListener("click", function(){
+  Portal.lightbox.open(GALLERY, 1);
+});
 </script>
 </body>
 </html>
